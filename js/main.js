@@ -22,6 +22,7 @@
 const i18n = {
   id: {
     /* Nav */
+    'nav.skip':       'Langsung ke konten',
     'nav.about':      'Tentang',
     'nav.skills':     'Keahlian',
     'nav.experience': 'Pengalaman',
@@ -31,19 +32,27 @@ const i18n = {
     /* Hero */
     'hero.greeting':    '👋 Halo, saya',
     'hero.rolePrefix':  'Seorang ',
-    'hero.tagline':     'Mengubah data menjadi wawasan bermakna dan solusi teknologi yang berdampak nyata.',
+    'hero.tagline':     'Mengubah data menjadi keputusan yang lebih cerdas melalui analisis yang terukur dan solusi yang relevan.',
     'hero.cta1':        'Lihat Proyek',
     'hero.cta2':        'Unduh CV',
     /* About */
-    'about.badge':      'Tentang Saya',
-    'about.title':      'Mengenal Lebih Dekat',
+    'about.title':      'Tentang Saya',
+    'about.status':     'Terbuka untuk Peluang Baru',
+    'about.sub':        'Fresh Graduate Sistem Informasi\u00a0•\u00a0Cum Laude\u00a0•\u00a0IPK 3,91/4,00',
     'about.bio1':       'Saya lulusan S1 Sistem Informasi Universitas Buana Perjuangan Karawang. Minat saya ada pada analisis data, pengelolaan database, dan dukungan teknologi informasi. Lewat tugas akhir, saya mengelompokkan 2.795 rumah sakit di Indonesia dengan K-Means dan Python untuk melihat ketimpangan kapasitas pelayanan.',
     'about.bio2':       'Pengalaman magang IT dan dua tahun di industri manufaktur membuat saya terbiasa bekerja sesuai prosedur, teliti, dan solid dalam tim. Saat ini saya terbuka untuk peluang kerja dan magang di bidang data, IT support, dan sistem informasi.',
-    'about.stat1':      'IPK / 4,00',
-    'about.stat2label': 'Cum Laude',
-    'about.stat2':      'Predikat Kelulusan',
-    'about.stat3':      'Tahun Lulus',
-    'about.stat4':      'Kemampuan Bahasa',
+    'about.chip1':      'Portofolio Pribadi',
+    'about.chip2':      'Pengalaman Magang',
+    'about.chip3':      'Fresh Graduate S1',
+    'about.btnCV':      'Unduh CV',
+    'about.btnContact': 'Hubungi Saya',
+    'about.strengths.title':   'Pendekatan \u0026 Nilai Tambah',
+    'about.strengths.s1.title':'Berorientasi pada Data',
+    'about.strengths.s1.desc': 'Terbiasa membersihkan, mengolah, dan memvisualisasikan data dengan Python dan Excel (PivotTable, dashboard, VBA) untuk menemukan pola yang berguna.',
+    'about.strengths.s2.title':'Teliti \u0026 Disiplin Prosedur',
+    'about.strengths.s2.desc': 'Pengalaman di lingkungan manufaktur membentuk ketelitian dan kebiasaan bekerja sesuai standar kualitas.',
+    'about.strengths.s3.title':'Cepat Belajar',
+    'about.strengths.s3.desc': 'Terus menambah kompetensi lewat pelatihan, seperti Odoo ERP dan bootcamp Excel Expert.',
     /* Skills */
     'skills.badge':       'Keahlian',
     'skills.title':       'Bidang Kompetensi',
@@ -89,20 +98,9 @@ const i18n = {
     'exp.badge':          'Pengalaman',
     'exp.title':          'Riwayat Kerja',
     'exp.desc':           'Perjalanan profesional yang membentuk keahlian saya',
-    'exp.job1.role':      'IT Intern',
-    'exp.job1.period':    'Okt 2024 – Jan 2025',
-    'exp.job1.desc1':     'Memberikan dukungan teknis IT dan pemeliharaan infrastruktur jaringan.',
-    'exp.job1.desc2':     'Mengelola sistem informasi dan dokumentasi operasional perusahaan.',
-    'exp.job1.desc3':     'Mendapatkan penilaian kinerja <strong>"Sangat Baik"</strong> dari supervisi.',
-    'exp.job1.badge':     '⭐ Sangat Baik',
-    'exp.job2.role':      'Operator Assembly',
-    'exp.job2.period':    'Mar 2022 – Sep 2022',
-    'exp.job2.desc1':     'Melakukan perakitan komponen otomotif sesuai standar kualitas produksi.',
-    'exp.job2.desc2':     'Menjaga ketelitian dan kedisiplinan dalam lini produksi bertekanan tinggi.',
-    'exp.job3.role':      'Operator Painting',
-    'exp.job3.period':    'Jan 2020 – Jan 2022',
-    'exp.job3.desc1':     'Menjalankan proses pengecatan komponen motor sesuai prosedur standar pabrik.',
-    'exp.job3.desc2':     'Memastikan konsistensi kualitas produk dalam volume produksi tinggi.',
+    'exp.hint':           'Arahkan kursor / ketuk untuk detail',
+    'exp.hint.touch':     'Ketuk untuk detail',
+    'exp.hint.open':      'Ketuk untuk menutup',
     /* Projects */
     'proj.badge':     'Proyek',
     'proj.title':     'Proyek Pilihan',
@@ -123,7 +121,7 @@ const i18n = {
     /* Certifications — header */
     'cert.badge':            'Sertifikasi',
     'cert.title':            'Sertifikasi Pilihan',
-    'cert.desc':             'Pelatihan, sertifikasi bahasa, dan hak kekayaan intelektual yang saya miliki.',
+    'cert.desc':             'Pelatihan, sertifikasi bahasa, kepanitiaan, dan hak kekayaan intelektual yang saya miliki.',
     /* Certifications — CTA & lightbox */
     'cert.cta':              'Lihat Sertifikat',
     'cert.lightbox.drive':   'Buka di Google Drive ↗',
@@ -137,17 +135,27 @@ const i18n = {
     'cert.bc.cat':           'SERTIFIKAT BAHASA',
     'cert.bc.period':        'Maret 2026',
     'cert.bc.title':         'English Score, British Council',
-    'cert.bc.desc':          'Sertifikat kemampuan bahasa Inggris dari British Council, berlaku Maret 2026 – Maret 2027. [isi skor atau level CEFR]',
+    'cert.bc.desc':          'Sertifikat kemampuan bahasa Inggris dari British Council dengan hasil CEFR B1, berlaku Maret 2026 \u2013 Maret 2027.',
     /* Certifications — Odoo ERP */
-    'cert.odoo.cat':         'SERTIFIKAT PELATIHAN',
+    'cert.odoo.cat':         'SERTIFIKAT WORKSHOP',
     'cert.odoo.period':      'Juni 2025',
-    'cert.odoo.title':       'Transformasi Digital Industri 4.0 bersama Odoo ERP',
-    'cert.odoo.desc':        'Kegiatan dari Fakultas Ilmu Komputer Universitas Buana Perjuangan Karawang tentang efisiensi, inovasi, dan keunggulan kompetitif melalui Odoo ERP.',
+    'cert.odoo.title':       'Workshop Transformasi Digital Industri 4.0 bersama Odoo ERP',
+    'cert.odoo.desc':        'Peserta workshop bertema efisiensi, inovasi, dan keunggulan kompetitif melalui Odoo ERP, diselenggarakan di Universitas Buana Perjuangan Karawang pada 21 Juni 2025.',
     /* Certifications — HKI */
     'cert.hki.cat':          'SERTIFIKAT HKI (HAK KEKAYAAN INTELEKTUAL)',
     'cert.hki.period':       '2025',
     'cert.hki.title':        'Pencatatan Ciptaan: Edukasi Pencegahan Scam bagi Warga Desa Pasirmukti',
-    'cert.hki.desc':         'Tercatat sebagai salah satu pencipta karya tulis &ldquo;Edukasi Pencegahan Scam bagi Warga Desa Pasirmukti sebagai Upaya Literasi Digital&rdquo; pada Direktorat Jenderal Kekayaan Intelektual, Kementerian Hukum Republik Indonesia.',
+    'cert.hki.desc':         'Tercatat sebagai salah satu pencipta karya tulis tentang pencegahan scam sebagai upaya literasi digital bagi warga Desa Pasirmukti. Surat pencatatan diterbitkan oleh Direktorat Jenderal Kekayaan Intelektual, Kementerian Hukum Republik Indonesia.',
+    /* Certifications — HIMASI Upgrading */
+    'cert.himasi-upgrading.cat':    'SERTIFIKAT KEPANITIAAN',
+    'cert.himasi-upgrading.period': 'Juni 2024',
+    'cert.himasi-upgrading.title':  'Panitia Upgrading HIMASI 2024',
+    'cert.himasi-upgrading.desc':   'Berpartisipasi sebagai panitia (bagian logistik) dalam kegiatan Upgrading HIMASI bertema \u201cMembangun Prestasi Akademik Serta Pengembangan Organisasi Mahasiswa Sistem Informasi\u201d, diselenggarakan di Karawang pada 29 Juni 2024.',
+    /* Certifications — SIBootcamp UI/UX */
+    'cert.sibootcamp-uiux.cat':    'SERTIFIKAT PELATIHAN',
+    'cert.sibootcamp-uiux.period': 'April \u2013 Juni 2024',
+    'cert.sibootcamp-uiux.title':  'SIBootcamp: Desain UI/UX',
+    'cert.sibootcamp-uiux.desc':   'Peserta program SIBOOTCAMP bidang Desain UI/UX bertema \u201cMembangun Keahlian Praktis dalam Era Transformasi Digital\u201d, 26 April \u2013 8 Juni 2024, total 12 jam pelatihan, diselenggarakan oleh HIMASI dan Fakultas Ilmu Komputer Universitas Buana Perjuangan Karawang.',
     /* Navigation */
     'nav.lang':      'Bahasa',
     /* Languages */
@@ -176,6 +184,7 @@ const i18n = {
 
   en: {
     /* Nav */
+    'nav.skip':       'Skip to content',
     'nav.about':      'About',
     'nav.skills':     'Skills',
     'nav.experience': 'Experience',
@@ -185,19 +194,27 @@ const i18n = {
     /* Hero */
     'hero.greeting':    '👋 Hi, I\'m',
     'hero.rolePrefix':  'A ',
-    'hero.tagline':     'Turning data into meaningful insights and technology solutions that create real impact.',
+    'hero.tagline':     'Turning data into smarter decisions through thoughtful analysis and relevant solutions.',
     'hero.cta1':        'View Projects',
     'hero.cta2':        'Download CV',
     /* About */
-    'about.badge':      'About Me',
-    'about.title':      'Get to Know Me',
+    'about.title':      'About Me',
+    'about.status':     'Open to New Opportunities',
+    'about.sub':        'Information Systems Fresh Graduate\u00a0•\u00a0Cum Laude\u00a0•\u00a0GPA 3.91/4.00',
     'about.bio1':       'I am an Information Systems graduate from Universitas Buana Perjuangan Karawang. My interests are data analysis, database management, and IT support. For my thesis, I clustered 2,795 hospitals in Indonesia using K-Means and Python to reveal gaps in service capacity.',
     'about.bio2':       'An IT internship and two years in manufacturing taught me to follow procedures, stay precise, and work well in a team. I am open to jobs and internships in data, IT support, and information systems.',
-    'about.stat1':      'GPA / 4.00',
-    'about.stat2label': 'Cum Laude',
-    'about.stat2':      'Graduation Honor',
-    'about.stat3':      'Year of Graduation',
-    'about.stat4':      'Language Skills',
+    'about.chip1':      'Personal Portfolio',
+    'about.chip2':      'Internship Experience',
+    'about.chip3':      "Fresh Graduate (Bachelor's)",
+    'about.btnCV':      'Download CV',
+    'about.btnContact': 'Contact Me',
+    'about.strengths.title':   'Approach \u0026 Strengths',
+    'about.strengths.s1.title':'Data-Driven',
+    'about.strengths.s1.desc': 'Experienced in cleaning, processing, and visualizing data with Python and Excel (PivotTables, dashboards, VBA) to uncover useful patterns.',
+    'about.strengths.s2.title':'Precise \u0026 Process-Disciplined',
+    'about.strengths.s2.desc': 'Experience in manufacturing built precision and the habit of working to quality standards.',
+    'about.strengths.s3.title':'Fast Learner',
+    'about.strengths.s3.desc': 'Keeps building skills through training, such as Odoo ERP and an Excel Expert bootcamp.',
     /* Skills */
     'skills.badge':       'Skills',
     'skills.title':       'Areas of Expertise',
@@ -243,20 +260,9 @@ const i18n = {
     'exp.badge':          'Experience',
     'exp.title':          'Work History',
     'exp.desc':           'The professional journey that shaped my expertise',
-    'exp.job1.role':      'IT Intern',
-    'exp.job1.period':    'Oct 2024 – Jan 2025',
-    'exp.job1.desc1':     'Provided IT technical support and maintained network infrastructure.',
-    'exp.job1.desc2':     'Managed information systems and company operational documentation.',
-    'exp.job1.desc3':     'Received a performance rating of <strong>"Excellent"</strong> from supervisors.',
-    'exp.job1.badge':     '⭐ Excellent',
-    'exp.job2.role':      'Assembly Operator',
-    'exp.job2.period':    'Mar 2022 – Sep 2022',
-    'exp.job2.desc1':     'Assembled automotive components in line with production quality standards.',
-    'exp.job2.desc2':     'Maintained precision and discipline in a high-pressure production line.',
-    'exp.job3.role':      'Painting Operator',
-    'exp.job3.period':    'Jan 2020 – Jan 2022',
-    'exp.job3.desc1':     'Performed motorcycle component painting following standard factory procedures.',
-    'exp.job3.desc2':     'Ensured consistent product quality at high production volumes.',
+    'exp.hint':           'Hover / tap for details',
+    'exp.hint.touch':     'Tap for details',
+    'exp.hint.open':      'Tap to close',
     /* Projects */
     'proj.badge':     'Projects',
     'proj.title':     'Featured Project',
@@ -277,7 +283,7 @@ const i18n = {
     /* Certifications — header */
     'cert.badge':            'Certifications',
     'cert.title':            'Selected Certifications',
-    'cert.desc':             'Trainings, language certification, and intellectual property that I hold.',
+    'cert.desc':             'Trainings, language certification, committee work, and intellectual property that I hold.',
     /* Certifications — CTA & lightbox */
     'cert.cta':              'View Certificate',
     'cert.lightbox.drive':   'Open in Google Drive ↗',
@@ -291,17 +297,27 @@ const i18n = {
     'cert.bc.cat':           'LANGUAGE CERTIFICATE',
     'cert.bc.period':        'March 2026',
     'cert.bc.title':         'English Score, British Council',
-    'cert.bc.desc':          'English proficiency certificate from British Council, valid March 2026 – March 2027. [fill in score or CEFR level]',
+    'cert.bc.desc':          'English language certificate from British Council with a CEFR B1 result, valid March 2026 \u2013 March 2027.',
     /* Certifications — Odoo ERP */
-    'cert.odoo.cat':         'TRAINING CERTIFICATE',
+    'cert.odoo.cat':         'WORKSHOP CERTIFICATE',
     'cert.odoo.period':      'June 2025',
-    'cert.odoo.title':       'Digital Transformation Industry 4.0 with Odoo ERP',
-    'cert.odoo.desc':        'Activity by the Faculty of Computer Science, Universitas Buana Perjuangan Karawang, covering efficiency, innovation, and competitive advantage through Odoo ERP.',
+    'cert.odoo.title':       'Workshop: Digital Transformation of Industry 4.0 with Odoo ERP',
+    'cert.odoo.desc':        'Participant in a workshop on efficiency, innovation, and competitive advantage with Odoo ERP, held at Universitas Buana Perjuangan Karawang on 21 June 2025.',
     /* Certifications — HKI */
-    'cert.hki.cat':          'INTELLECTUAL PROPERTY CERTIFICATE',
+    'cert.hki.cat':          'IPR CERTIFICATE (INTELLECTUAL PROPERTY)',
     'cert.hki.period':       '2025',
     'cert.hki.title':        'Copyright Registration: Scam Prevention Education for Pasirmukti Village Residents',
-    'cert.hki.desc':         'Registered as one of the creators of the written work &ldquo;Scam Prevention Education for Residents of Pasirmukti Village as a Digital Literacy Effort&rdquo; at the Directorate General of Intellectual Property, Ministry of Law, Republic of Indonesia.',
+    'cert.hki.desc':         'Listed as one of the creators of a written work on scam prevention as a digital literacy effort for residents of Pasirmukti Village. The registration letter was issued by the Directorate General of Intellectual Property, Ministry of Law of the Republic of Indonesia.',
+    /* Certifications — HIMASI Upgrading */
+    'cert.himasi-upgrading.cat':    'COMMITTEE CERTIFICATE',
+    'cert.himasi-upgrading.period': 'June 2024',
+    'cert.himasi-upgrading.title':  'Committee Member, HIMASI Upgrading 2024',
+    'cert.himasi-upgrading.desc':   'Served as a committee member (logistics) at the HIMASI Upgrading event themed \u201cBuilding Academic Achievement and Developing the Information Systems Student Organization\u201d, held in Karawang on 29 June 2024.',
+    /* Certifications — SIBootcamp UI/UX */
+    'cert.sibootcamp-uiux.cat':    'TRAINING CERTIFICATE',
+    'cert.sibootcamp-uiux.period': 'April \u2013 June 2024',
+    'cert.sibootcamp-uiux.title':  'SIBootcamp: UI/UX Design',
+    'cert.sibootcamp-uiux.desc':   'Participant in the SIBOOTCAMP program in UI/UX Design themed \u201cBuilding Practical Skills in the Era of Digital Transformation\u201d, 26 April \u2013 8 June 2024, 12 training hours in total, organized by HIMASI and the Faculty of Computer Science, Universitas Buana Perjuangan Karawang.',
     /* Navigation */
     'nav.lang':      'Languages',
     /* Languages */
@@ -327,6 +343,100 @@ const i18n = {
     /* Footer */
     'footer.copy': '\u00a9 2026 Aufa Fahmi Azhar S. All rights reserved.',
   }
+};
+
+/* ============================================================
+   EXPERIENCES CONFIGURATION
+   Each item is rendered by initExperience() into the zigzag timeline.
+   driveId: ID file Google Drive untuk foto kartu.
+   TODO: Cara mengambil driveId —
+     1. Buka file di Google Drive dan klik "Bagikan".
+     2. Pastikan akses diatur ke "Siapa saja yang memiliki link" (Anyone with the link).
+     3. Salin link, misalnya: https://drive.google.com/file/d/1AbCdEfGh.../view
+     4. Bagian antara /d/ dan /view adalah driveId-nya: "1AbCdEfGh..."
+     5. Tempelkan ID tersebut ke properti driveId di bawah.
+   URL gambar yang dipakai: https://drive.google.com/thumbnail?id=<driveId>&sz=w1000
+   ============================================================ */
+const EXPERIENCES = [
+  {
+    id: 'exp-intern',
+    icon: 'laptop',
+    company: 'PT Combek Berkah Sejahtera',
+    driveId: '1yyJEyyobu9EFM-WMbTtkDCBDk3kbbn1x',  // TODO: isi driveId setelah foto diunggah ke Google Drive
+    photoAlt: 'Suasana magang di PT Combek Berkah Sejahtera',
+    badge: { id: 'Penilaian: Sangat Baik', en: 'Evaluation: Very Good' },
+    role:   { id: 'IT Intern', en: 'IT Intern' },
+    period: { id: 'Okt 2024 - Jan 2025', en: 'Oct 2024 - Jan 2025' },
+    bullets: {
+      id: [
+        'Mendukung kegiatan administrasi dan operasional harian perusahaan sesuai prosedur selama 3 bulan masa magang.',
+        'Menyusun dokumentasi dan laporan kerja secara terstruktur sebagai bagian dari program kerja praktik.',
+        'Membuat konten TikTok selama masa magang.',
+        'Meraih penilaian akhir \u201cSangat Baik\u201d pada evaluasi kerja praktik.',
+      ],
+      en: [
+        'Supported daily administrative and operational activities in line with company procedures during a 3-month internship.',
+        'Prepared structured work documentation and reports as part of the internship program.',
+        'Created TikTok content during the internship.',
+        'Earned a final evaluation of \u201cVery Good\u201d (Sangat Baik) for the internship.',
+      ],
+    },
+  },
+  {
+    id: 'exp-jtekt',
+    icon: 'wrench',
+    company: 'PT JTEKT Indonesia',
+    driveId: '121onpmpfTGjjaQqFrdVSj67H3YrVHdbE',  // TODO: isi driveId setelah foto diunggah ke Google Drive
+    photoAlt: 'Aktivitas kerja di PT JTEKT Indonesia',
+    badge: null,
+    role:   { id: 'Operator Assembly', en: 'Assembly Operator' },
+    period: { id: 'Mar 2022 - Sep 2022', en: 'Mar 2022 - Sep 2022' },
+    bullets: {
+      id: [
+        'Merakit komponen power steering dan mengaplikasikan grease pada gear sesuai prosedur kerja selama 6 bulan.',
+        'Bekerja pada lini dengan target produksi sekitar 1.000 unit per shift, menjaga ketelitian di setiap tahap perakitan untuk mendukung kualitas produk dan kelancaran produksi.',
+        'Berkolaborasi dengan tim untuk memenuhi kebutuhan produksi.',
+      ],
+      en: [
+        'Assembled power steering components and applied grease to gears according to work procedures for 6 months.',
+        'Worked on a line with a production target of around 1,000 units per shift, maintaining precision at every assembly step to support product quality and production flow.',
+        'Collaborated with the team to meet production demand.',
+      ],
+    },
+  },
+  {
+    id: 'exp-yamaha',
+    icon: 'paint-roller',
+    company: 'PT Yamaha Indonesia Motor Manufacturing West Java',
+    driveId: '1ikW4rrw7fsxHLif9slqdzzHwdoqGvq8g',  // TODO: isi driveId setelah foto diunggah ke Google Drive
+    photoAlt: 'Aktivitas kerja di PT Yamaha Indonesia Motor Manufacturing West Java',
+    badge: null,
+    role:   { id: 'Operator Painting', en: 'Painting Operator' },
+    period: { id: 'Jan 2020 - Jan 2022', en: 'Jan 2020 - Jan 2022' },
+    bullets: {
+      id: [
+        'Mengecat bodi sepeda motor dan memeriksa kualitas hasil painting selama 2 tahun.',
+        'Memperbaiki bagian yang tidak sesuai standar melalui touch-up atau pengecatan ulang.',
+        'Menjaga kelancaran lini produksi dengan loading part ke conveyor dan memastikan kesiapan part sebelum proses berikutnya.',
+      ],
+      en: [
+        'Painted motorcycle bodies and inspected paint quality over 2 years.',
+        'Corrected non-conforming parts through touch-up or repainting.',
+        'Kept the production line running by loading parts onto the conveyor and confirming part readiness before the next process.',
+      ],
+    },
+  },
+];
+
+/* ============================================================
+   ABOUT CONFIGURATION
+   ============================================================ */
+/**
+ * ABOUT.showStatus: set true to render the green "open to opportunities" badge,
+ *                   false to hide it without touching HTML.
+ */
+const ABOUT = {
+  showStatus: true,
 };
 
 /* ============================================================
@@ -405,6 +515,12 @@ function applyLang(lang) {
   refreshCertCards();
   // Re-render language cards dengan bahasa baru
   refreshLangCards();
+  // Re-render experience cards dengan bahasa baru
+  if (typeof window._refreshExpLang === 'function') window._refreshExpLang();
+  // Refresh nav indicator after text width changes
+  if (typeof window._navRefreshIndicator === 'function') {
+    requestAnimationFrame(() => window._navRefreshIndicator());
+  }
 }
 
 function initLang() {
@@ -419,54 +535,233 @@ document.getElementById('langToggle').addEventListener('click', () => {
 });
 
 /* ============================================================
-   HAMBURGER / MOBILE MENU
+   NAVBAR — Floating Pill: shrink, hamburger, scrollspy, indicator
    ============================================================ */
-const hamburger  = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
+(function initNavbar() {
+  const navbar      = document.getElementById('navbar');
+  const hamburger   = document.getElementById('hamburger');
+  const mobileMenu  = document.getElementById('mobileMenu');
+  const navLinks    = document.querySelectorAll('.nav-link');
+  const mNavLinks   = document.querySelectorAll('.mobile-nav-link');
+  const indicator   = document.getElementById('navIndicator');
+  const navLinksEl  = document.getElementById('navLinks');
+  const sentinel    = document.getElementById('navSentinel');
 
-function closeMobileMenu() {
-  hamburger.classList.remove('open');
-  mobileMenu.classList.remove('open');
-  hamburger.setAttribute('aria-expanded', 'false');
-}
+  // ── Reduced-motion check ──────────────────────────────────────
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-hamburger.addEventListener('click', () => {
-  const isOpen = mobileMenu.classList.toggle('open');
-  hamburger.classList.toggle('open', isOpen);
-  hamburger.setAttribute('aria-expanded', String(isOpen));
-});
-
-// Close on mobile nav link click
-document.querySelectorAll('.mobile-nav-link').forEach(link => {
-  link.addEventListener('click', closeMobileMenu);
-});
-
-// Close on outside click
-document.addEventListener('click', e => {
-  if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
-    closeMobileMenu();
+  // ── Shrink on scroll (sentinel IntersectionObserver) ─────────
+  if (sentinel) {
+    const shrinkObs = new IntersectionObserver(entries => {
+      const scrolled = !entries[0].isIntersecting;
+      navbar.classList.toggle('is-scrolled', scrolled);
+    }, { rootMargin: '-40px 0px 0px 0px', threshold: 0 });
+    shrinkObs.observe(sentinel);
   }
-});
+  // Apply shrink immediately on load (page may already be scrolled, e.g. refresh mid-page)
+  if (window.scrollY > 40) navbar.classList.add('is-scrolled');
+  // Re-position indicator after pill finishes shrink/grow transition
+  navbar.addEventListener('transitionend', () => positionIndicator());
 
-/* ============================================================
-   ACTIVE NAV LINK (IntersectionObserver)
-   ============================================================ */
-const sections  = document.querySelectorAll('section[id]');
-const navLinks  = document.querySelectorAll('.nav-link');
-const mNavLinks = document.querySelectorAll('.mobile-nav-link');
+  // ── Overflow check: auto-collapse if links overflow pill ──────
+  function checkOverflow() {
+    if (!navLinksEl) return;
+    // Always respect < 900px breakpoint first
+    if (window.innerWidth < 900) {
+      navbar.classList.add('is-collapsed');
+      hamburger.style.display = '';
+      return;
+    }
+    // Measure available width for links
+    const container  = navbar.querySelector('.nav-container');
+    const logoEl     = navbar.querySelector('.nav-logo');
+    const controlsEl = navbar.querySelector('.nav-controls');
+    if (!container || !logoEl || !controlsEl) return;
 
-const navObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const id = entry.target.id;
-      [...navLinks, ...mNavLinks].forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-      });
+    // Temporarily show links to measure
+    navLinksEl.style.display = 'flex';
+    navbar.classList.remove('is-collapsed');
+    hamburger.style.display = 'none';
+
+    const pad    = 40; // safety gap
+    const avail  = container.clientWidth - logoEl.offsetWidth - controlsEl.offsetWidth - pad;
+    const needed = navLinksEl.scrollWidth;
+
+    if (needed > avail) {
+      navbar.classList.add('is-collapsed');
+      navLinksEl.style.display = '';
+      hamburger.style.display  = '';
+    } else {
+      navbar.classList.remove('is-collapsed');
+      navLinksEl.style.display = '';
+      hamburger.style.display  = '';
+    }
+  }
+
+  // ResizeObserver for overflow detection
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => { checkOverflow(); positionIndicator(); });
+    ro.observe(document.documentElement);
+  } else {
+    window.addEventListener('resize', checkOverflow, { passive: true });
+  }
+  checkOverflow();
+
+  // ── Mobile menu open / close ──────────────────────────────────
+  function closeMobileMenu(returnFocus) {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', i18n[currentLang]?.['nav.menu.open'] || 'Buka menu navigasi');
+    if (returnFocus !== false) hamburger.focus();
+  }
+
+  function openMobileMenu() {
+    mobileMenu.classList.add('open');
+    hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', i18n[currentLang]?.['nav.menu.close'] || 'Tutup menu navigasi');
+    // Move focus to first link
+    const first = mobileMenu.querySelector('.mobile-nav-link');
+    if (first) first.focus();
+  }
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.contains('open');
+    isOpen ? closeMobileMenu() : openMobileMenu();
+  });
+
+  // Close on mobile nav link click
+  mNavLinks.forEach(link => {
+    link.addEventListener('click', () => closeMobileMenu(true));
+  });
+
+  // Close on outside click / touch
+  document.addEventListener('click', e => {
+    if (mobileMenu.classList.contains('open') &&
+        !hamburger.contains(e.target) &&
+        !mobileMenu.contains(e.target)) {
+      closeMobileMenu(false);
     }
   });
-}, { rootMargin: '-50% 0px -45% 0px', threshold: 0 });
 
-sections.forEach(s => navObserver.observe(s));
+  // Close on Esc
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+      closeMobileMenu(true);
+    }
+  });
+
+  // Close when viewport grows past 900px
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 900 && mobileMenu.classList.contains('open')) {
+      closeMobileMenu(false);
+    }
+  }, { passive: true });
+
+  // ── Scrollspy (IntersectionObserver) ─────────────────────────
+  // Track current active section id
+  let currentSection = null;
+
+  const sectionIds = ['tentang','keahlian','pengalaman','proyek','sertifikasi','bahasa','kontak'];
+  const sections   = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+  const spyObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        currentSection = entry.target.id;
+      } else if (currentSection === entry.target.id) {
+        // If this section left viewport, check which is still visible
+        const visible = sections.find(s => s.getBoundingClientRect().top < window.innerHeight * 0.6 &&
+                                           s.getBoundingClientRect().bottom > window.innerHeight * 0.4);
+        if (visible) currentSection = visible.id;
+      }
+    });
+    setActiveLinks();
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(s => spyObserver.observe(s));
+
+  // Determine active section immediately on load (hash URL or refresh mid-page)
+  (function checkInitialSection() {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && sectionIds.includes(hash)) {
+      currentSection = hash;
+    } else {
+      // Find which section is currently visible
+      const mid = window.innerHeight / 2;
+      sections.forEach(s => {
+        const r = s.getBoundingClientRect();
+        if (r.top < mid && r.bottom > 0) currentSection = s.id;
+      });
+    }
+    setActiveLinks();
+  })();
+
+  function setActiveLinks() {
+    // If above first section → no active
+    const firstSection = sections[0];
+    let inHero = false;
+    if (firstSection) {
+      const rect = firstSection.getBoundingClientRect();
+      inHero = rect.top > window.innerHeight * 0.3;
+    }
+
+    [...navLinks, ...mNavLinks].forEach(link => {
+      const matches = !inHero && currentSection && link.getAttribute('href') === `#${currentSection}`;
+      link.classList.toggle('active', matches);
+      if (matches) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    positionIndicator();
+  }
+
+  // ── Sliding indicator ─────────────────────────────────────────
+  function positionIndicator() {
+    if (!indicator || !navLinksEl) return;
+
+    // If collapsed / hamburger mode → hide indicator
+    if (navbar.classList.contains('is-collapsed') || window.innerWidth < 900) {
+      indicator.classList.remove('is-visible');
+      return;
+    }
+
+    const activeLink = navLinksEl.querySelector('.nav-link.active');
+    if (!activeLink) {
+      indicator.classList.remove('is-visible');
+      return;
+    }
+
+    // Use offsetLeft/offsetWidth relative to navLinksEl (position:relative).
+    // This avoids getBoundingClientRect() being skewed by the pill's CSS translateX(-50%).
+    const offsetLeft = activeLink.offsetLeft;
+    const w          = activeLink.offsetWidth;
+
+    if (reduced()) {
+      indicator.style.transition = 'none';
+    } else {
+      indicator.style.transition = '';
+    }
+
+    indicator.style.transform = `translateY(-50%) translateX(${offsetLeft}px)`;
+    indicator.style.width     = `${w}px`;
+    indicator.classList.add('is-visible');
+  }
+
+  // Re-position indicator after lang change or font load
+  if ('fonts' in document) {
+    document.fonts.ready.then(() => positionIndicator());
+  }
+  // Expose for external callers (applyLang calls this)
+  window._navRefreshIndicator = positionIndicator;
+  window._navSetActiveLinks   = setActiveLinks;
+  window._closeMobileMenu     = (returnFocus) => closeMobileMenu(returnFocus);
+
+})(); // end initNavbar IIFE
 
 /* ============================================================
    SCROLL REVEAL
@@ -840,23 +1135,37 @@ const LANGUAGES = [
 const CERTIFICATES = [
   {
     id:       'karirnex',
-    driveId:  '1yo6qjCWmgD5r-GpNHH0_090eKkvTHdkK', // TODO: isi dengan ID file Google Drive
+    driveId:  '1yo6qjCWmgD5r-GpNHH0_090eKkvTHdkK',
     tags:     ['Excel', 'PivotTable', 'Dashboard', 'VBA Macro'],
   },
   {
     id:       'bc',
-    driveId:  '1SQI6jH8WPgHe2ix25X4u_2HpJFjV1Yg8', // TODO: isi dengan ID file Google Drive
-    tags:     ['English', 'British Council'],
+    driveId:  '1SQI6jH8WPgHe2ix25X4u_2HpJFjV1Yg8',
+    tags:     ['English', 'British Council', 'CEFR B1'],
   },
   {
     id:       'odoo',
-    driveId:  '1b_uWBVGEoCrdz1bf61l-Muob_JEJI0rK', // TODO: isi dengan ID file Google Drive
+    driveId:  '1b_uWBVGEoCrdz1bf61l-Muob_JEJI0rK',
     tags:     ['Odoo ERP', 'Industri 4.0'],
   },
   {
     id:       'hki',
-    driveId:  '1G58_jmzNCMNktgaP3SjD79NxY25dnpwY', // TODO: isi dengan ID file Google Drive
-    tags:     ['HKI', 'Literasi Digital', 'KKN'],
+    driveId:  '1G58_jmzNCMNktgaP3SjD79NxY25dnpwY',
+    tags:     ['HKI', 'Literasi Digital'],
+  },
+  {
+    id:       'himasi-upgrading',
+    driveId:  '1W_M8GLvlJTZlkySvqhXP7qG4ONoMLkFK',
+    tags:     ['Kepanitiaan', 'Logistik', 'HIMASI'],
+    tagsEn:   ['Committee', 'Logistics', 'HIMASI'],
+    photoAlt: 'Sertifikat kepanitiaan Upgrading HIMASI 2024',
+  },
+  {
+    id:       'sibootcamp-uiux',
+    driveId:  '1I4xA2jmCEfgAbqz7o5AVkoUiHo68FRRh',
+    tags:     ['UI/UX Design', 'Transformasi Digital'],
+    tagsEn:   ['UI/UX Design', 'Digital Transformation'],
+    photoAlt: 'Sertifikat SIBootcamp Desain UI/UX',
   },
 ];
 
@@ -881,8 +1190,9 @@ function buildCertCardHTML(cert, lang) {
       >`
     : '';
 
-  /* ── Tags ── */
-  const tagsHTML = cert.tags.map(tag =>
+  /* ── Tags — gunakan tagsEn jika tersedia dan lang === 'en' ── */
+  const activeTags = (lang === 'en' && cert.tagsEn) ? cert.tagsEn : cert.tags;
+  const tagsHTML = activeTags.map(tag =>
     `<span class="cert-img-tag">${tag}</span>`
   ).join('');
 
@@ -906,17 +1216,19 @@ function buildCertCardHTML(cert, lang) {
         </div>
         <h3 class="cert-img-title" data-i18n="cert.${cert.id}.title">${t('cert.'+cert.id+'.title')}</h3>
         <p  class="cert-img-desc"  data-i18n="cert.${cert.id}.desc">${t('cert.'+cert.id+'.desc')}</p>
-        <div class="cert-img-tags">${tagsHTML}</div>
-        <button
-          class="cert-img-cta"
-          data-cert-id="${cert.id}"
-          data-drive-url="${driveUrl}"
-          aria-label="${t('cert.cta')}: ${t('cert.'+cert.id+'.title').replace(/&amp;/g,'&').replace(/&ldquo;/g,'"').replace(/&rdquo;/g,'"')}"
-          type="button"
-        >
-          <span data-i18n="cert.cta">${t('cert.cta')}</span>
-          <span class="cta-arrow" aria-hidden="true">→</span>
-        </button>
+        <div class="cert-img-footer">
+          <div class="cert-img-tags">${tagsHTML}</div>
+          <button
+            class="cert-img-cta"
+            data-cert-id="${cert.id}"
+            data-drive-url="${driveUrl}"
+            aria-label="${t('cert.cta')}: ${t('cert.'+cert.id+'.title').replace(/&amp;/g,'&').replace(/&ldquo;/g,'"').replace(/&rdquo;/g,'"')}"
+            type="button"
+          >
+            <span data-i18n="cert.cta">${t('cert.cta')}</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </article>`;
 }
@@ -1220,13 +1532,308 @@ document.addEventListener('DOMContentLoaded', () => {
   initCertLightbox();
   initLangCards();
   initKontakIcons();
+  initExperience();
+
+  // About section — badge status visibility, CV button hide, smooth scroll
+  initAbout();
 
   // Tilt efek ringan pada panel dekorasi foto (desktop/pointer only)
   initPhotoTilt();
 });
 
 /* ============================================================
+   PENGALAMAN — Zigzag Timeline
+   ============================================================ */
+function initExperience() {
+  const container = document.getElementById('expTimeline');
+  if (!container) return;
+
+  /* ── Media queries ── */
+  const mqHover   = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const mqDesktop = window.matchMedia('(min-width: 900px)');
+  const mqMotion  = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ── Inline SVG icons per key ── */
+  const SVG_ICONS = {
+    laptop: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M22 20H2"/><path d="M5 20v-3"/><path d="M19 20v-3"/></svg>`,
+    wrench: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+    'paint-roller': `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="7" rx="2"/><path d="M5 10v4"/><path d="M15 7h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1"/><rect x="12" y="14" width="4" height="7" rx="1"/></svg>`,
+  };
+
+  const HINT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>`;
+
+  /* ── Build HTML ── */
+  container.innerHTML = '';
+
+  EXPERIENCES.forEach((exp, idx) => {
+    const item = document.createElement('div');
+    item.className = 'exp-item';
+    item.id = exp.id;
+    item.dataset.index = String(idx);
+
+    const detailId = `${exp.id}-detail`;
+    const hasPhoto = !!exp.driveId;
+    const photoSrc = hasPhoto ? `https://drive.google.com/thumbnail?id=${exp.driveId}&sz=w1000` : '';
+    const expIcon  = SVG_ICONS[exp.icon] || SVG_ICONS.wrench;
+
+    /* Determine hint text based on context — updated by _refreshExpHint() */
+    const hintKey = (mqHover.matches && mqDesktop.matches) ? 'exp.hint' : 'exp.hint.touch';
+    const hintText = i18n[currentLang][hintKey] || i18n[currentLang]['exp.hint'] || '';
+
+    item.innerHTML = `
+      <div class="exp-node" aria-hidden="true">${expIcon}</div>
+      <div class="exp-card-wrap">
+        <div class="exp-connector" aria-hidden="true"></div>
+        <div class="exp-card"
+             tabindex="0"
+             role="button"
+             aria-expanded="false"
+             aria-controls="${detailId}">
+          <div class="exp-summary">
+            <p class="exp-company">${exp.company}</p>
+            <p class="exp-role">${exp.role[currentLang]}</p>
+            <span class="exp-period">${exp.period[currentLang]}</span>
+            <p class="exp-hint">
+              ${HINT_SVG}
+              <span class="exp-hint-text">${hintText}</span>
+            </p>
+          </div>
+          <div class="exp-detail" id="${detailId}">
+            <div class="exp-photo-wrap">
+              ${hasPhoto
+                ? `<img class="exp-photo-img" data-src="${photoSrc}" alt="${exp.photoAlt}" loading="lazy">`
+                : `<div class="exp-photo-placeholder">
+                     ${expIcon}
+                     <span>${exp.company}</span>
+                   </div>`
+              }
+            </div>
+            <ul class="exp-bullets">
+              ${exp.bullets[currentLang].map(b => `<li>${b}</li>`).join('')}
+            </ul>
+            ${exp.badge ? `<span class="exp-badge">${exp.badge[currentLang]}</span>` : ''}
+          </div>
+        </div>
+      </div>`;
+
+    container.appendChild(item);
+  });
+
+  /* ── State ── */
+  let openIndex    = -1;
+  let hoverTimer   = null;
+  let openedByHover = false;  // track whether current open was triggered by hover
+  let hoverOpenTs  = -Infinity; // timestamp when last hover-open happened
+
+  /* ── Core open/close ── */
+  function _setHintText(item, isOpen) {
+    const span = item.querySelector('.exp-hint-text');
+    if (!span) return;
+    if (isOpen) {
+      span.textContent = i18n[currentLang]['exp.hint.open'] || 'Ketuk untuk menutup';
+    } else {
+      const key = (mqHover.matches && mqDesktop.matches) ? 'exp.hint' : 'exp.hint.touch';
+      span.textContent = i18n[currentLang][key] || i18n[currentLang]['exp.hint'] || '';
+    }
+  }
+
+  function closeCard(idx, { skipHintUpdate = false } = {}) {
+    const item = container.children[idx];
+    if (!item) return;
+    item.classList.remove('is-open');
+    const card = item.querySelector('.exp-card');
+    if (card) card.setAttribute('aria-expanded', 'false');
+    if (!skipHintUpdate) _setHintText(item, false);
+    if (openIndex === idx) openIndex = -1;
+  }
+
+  function openCard(idx, { byHover = false } = {}) {
+    if (openIndex === idx) return;          // already open
+    if (openIndex !== -1) closeCard(openIndex);
+
+    const item = container.children[idx];
+    if (!item) return;
+    item.classList.add('is-open');
+    const card = item.querySelector('.exp-card');
+    if (card) card.setAttribute('aria-expanded', 'true');
+    openIndex     = idx;
+    openedByHover = byHover;
+    if (byHover) hoverOpenTs = Date.now();
+
+    _setHintText(item, true);
+
+    /* Lazy-load photo on first open */
+    const img = item.querySelector('.exp-photo-img');
+    if (img && !img.dataset.loaded && img.dataset.src) {
+      img.src           = img.dataset.src;
+      img.dataset.loaded = 'true';
+      img.addEventListener('error', () => {
+        const wrap = img.parentElement;
+        if (wrap) {
+          const exp = EXPERIENCES[idx];
+          wrap.innerHTML = `<div class="exp-photo-placeholder">
+            ${SVG_ICONS[exp.icon] || SVG_ICONS.wrench}
+            <span>${exp.company}</span>
+          </div>`;
+        }
+      }, { once: true });
+    }
+
+    /* Scroll into view on touch / small screen */
+    if (!byHover) {
+      const behavior = mqMotion.matches ? 'auto' : 'smooth';
+      setTimeout(() => {
+        item.scrollIntoView({ block: 'nearest', behavior });
+      }, 50);
+    }
+  }
+
+  function toggleCard(idx) {
+    if (openIndex === idx) closeCard(idx);
+    else openCard(idx);
+  }
+
+  /* ── Event listeners ── */
+  Array.from(container.children).forEach((item, idx) => {
+    const card = item.querySelector('.exp-card');
+    if (!card) return;
+
+    /* ── Pointer / click ── */
+    card.addEventListener('pointerdown', e => {
+      /* Record pointer type for the subsequent click */
+      card._lastPtrType = e.pointerType; // 'mouse' | 'touch' | 'pen'
+    });
+
+    card.addEventListener('click', () => {
+      const isMouse = card._lastPtrType === 'mouse';
+
+      /* If this card was just opened by hover within 300ms, skip the click
+         to prevent the immediate open→close flicker on hybrid devices. */
+      if (isMouse && openedByHover && openIndex === idx && Date.now() - hoverOpenTs < 300) {
+        return;
+      }
+      toggleCard(idx);
+    });
+
+    /* ── Keyboard ── */
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCard(idx); }
+      if (e.key === 'Escape') closeCard(idx);
+    });
+
+    /* ── Hover — ONLY for true mouse/trackpad on desktop ≥900px ── */
+    card.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      if (!mqDesktop.matches) return;
+      clearTimeout(hoverTimer);
+      openCard(idx, { byHover: true });
+    });
+
+    card.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'mouse') return;
+      hoverTimer = setTimeout(() => {
+        if (openIndex === idx) {
+          openedByHover = false;
+          closeCard(idx);
+        }
+      }, 120);
+    });
+  });
+
+  /* ── Click-outside to close (pointerdown on document) ── */
+  document.addEventListener('pointerdown', e => {
+    if (openIndex === -1) return;
+    if (e.target.closest('.exp-card')) return;  // inside a card
+    closeCard(openIndex);
+  }, { passive: true });
+
+  /* ── Reveal (IntersectionObserver) ── */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  Array.from(container.children).forEach(item => revealObs.observe(item));
+
+  /* ── Timeline line progress ── */
+  if (mqMotion.matches) {
+    container.style.setProperty('--line-progress', '1');
+  } else {
+    const lineObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const pct = Math.min(1, e.intersectionRatio * 3);
+        e.target.style.setProperty('--line-progress', pct);
+      });
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i * 0.05) });
+    lineObs.observe(container);
+  }
+
+  /* ── i18n refresh hook ── */
+  window._refreshExpLang = () => {
+    Array.from(container.children).forEach((item, idx) => {
+      const exp = EXPERIENCES[idx];
+      if (!exp) return;
+
+      const role    = item.querySelector('.exp-role');
+      const period  = item.querySelector('.exp-period');
+      const bullets = item.querySelectorAll('.exp-bullets li');
+      const badge   = item.querySelector('.exp-badge');
+      const isOpen  = item.classList.contains('is-open');
+
+      if (role)   role.textContent   = exp.role[currentLang];
+      if (period) period.textContent = exp.period[currentLang];
+      _setHintText(item, isOpen);
+      bullets.forEach((li, bi) => {
+        li.textContent = (exp.bullets[currentLang] || [])[bi] || '';
+      });
+      if (badge && exp.badge) badge.textContent = exp.badge[currentLang];
+    });
+  };
+}
+
+/* ============================================================
+   ABOUT SECTION — badge status, CV button hide, smooth scroll
+   ============================================================ */
+function initAbout() {
+  // ── 1. Status badge visibility (controlled by ABOUT.showStatus flag) ──
+  const statusBadge = document.getElementById('aboutStatusBadge');
+  if (statusBadge && !ABOUT.showStatus) {
+    statusBadge.style.display = 'none';
+  }
+
+  // ── 2. Hide CV button gracefully if file not found ──
+  // Uses a HEAD fetch; keeps href intact so it still works if file later exists.
+  const cvBtn = document.getElementById('aboutBtnCV');
+  if (cvBtn && cvBtn.href) {
+    fetch(cvBtn.getAttribute('href'), { method: 'HEAD' })
+      .then(r => { if (!r.ok) cvBtn.style.display = 'none'; })
+      .catch(() => { /* network not available — keep button */ });
+  }
+
+  // ── 3. Smooth scroll for "Hubungi Saya / Contact Me" button ──
+  const contactBtn = document.querySelector('.about-btn-contact');
+  if (contactBtn) {
+    contactBtn.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector('#kontak');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // close mobile menu if open
+        if (typeof window._closeMobileMenu === 'function') window._closeMobileMenu(false);
+      }
+    });
+  }
+}
+
+/* ============================================================
    PHOTO TILT — efek miring ringan mengikuti mouse, maks 6°
+   Panel kaca memiliki rotasi dasar 5deg (dari CSS); tilt JS
+   menambahkan paralaks via CSS custom property agar tidak
+   menimpa rotate() dasar.
    Dinonaktifkan pada: layar sentuh & prefers-reduced-motion
    ============================================================ */
 function initPhotoTilt() {
@@ -1234,36 +1841,40 @@ function initPhotoTilt() {
   if (isTouchDevice()) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const photo = document.querySelector('.tentang-photo');
+  // Gunakan .photo-stage sebagai area interaksi agar koordinat tepat seukuran foto
+  const stage = document.querySelector('.photo-stage');
   const deco  = document.querySelector('.photo-deco');
   const wrap  = document.querySelector('.photo-wrapper');
-  if (!photo || !deco || !wrap) return;
+  if (!stage || !deco || !wrap) return;
 
-  const MAX_DEG = 6;
+  const MAX_DEG = 5;
 
-  photo.addEventListener('mousemove', e => {
-    const rect  = photo.getBoundingClientRect();
-    // Normalisasi -1..+1 relatif ke tengah elemen foto
+  stage.addEventListener('mousemove', e => {
+    const rect  = stage.getBoundingClientRect();
+    // Normalisasi -1..+1 relatif ke tengah stage
     const nx = ((e.clientX - rect.left)  / rect.width  - 0.5) * 2;
     const ny = ((e.clientY - rect.top)   / rect.height - 0.5) * 2;
 
-    const rotX = (-ny * MAX_DEG).toFixed(2);   // atas↑ → positive X
-    const rotY = ( nx * MAX_DEG).toFixed(2);   // kanan→ → positive Y
+    const rotX = (-ny * MAX_DEG).toFixed(2);
+    const rotY = ( nx * MAX_DEG).toFixed(2);
 
-    // Terapkan ke foto
-    wrap.style.transform = `perspective(600px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    // Perspektif ringan pada foto
+    wrap.style.transform  = `perspective(600px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
     wrap.style.transition = 'transform 0.1s ease';
 
-    // Panel dekorasi bergerak lebih sedikit (paralaks ringan)
-    deco.style.transform = `perspective(600px) rotateX(${rotX * 0.4}deg) rotateY(${rotY * 0.4}deg) translate(${nx * 4}px, ${ny * 4}px)`;
+    // Panel kaca: hanya geser --deco-tx/ty; rotate(5deg) dasar CSS tidak tertimpa.
+    // CSS transform: translate(calc(18px + var(--deco-tx, 0px)), calc(18px + var(--deco-ty, 0px))) rotate(5deg)
+    deco.style.setProperty('--deco-tx', `${(nx * 4).toFixed(1)}px`);
+    deco.style.setProperty('--deco-ty', `${(ny * 4).toFixed(1)}px`);
     deco.style.transition = 'transform 0.1s ease';
   }, { passive: true });
 
-  // Reset saat mouse keluar
-  photo.addEventListener('mouseleave', () => {
-    wrap.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg)';
+  // Reset saat mouse keluar stage
+  stage.addEventListener('mouseleave', () => {
+    wrap.style.transform  = 'perspective(600px) rotateX(0deg) rotateY(0deg)';
     wrap.style.transition = 'transform 0.4s ease';
-    deco.style.transform = 'translate(0,0)';
+    deco.style.setProperty('--deco-tx', '0px');
+    deco.style.setProperty('--deco-ty', '0px');
     deco.style.transition = 'transform 0.4s ease';
   });
 }

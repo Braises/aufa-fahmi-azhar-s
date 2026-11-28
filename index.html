@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
@@ -17,7 +17,7 @@
   <meta property="og:description" content="Sarjana Sistem Informasi, Data Analyst & IT Support. Lulus Cum Laude IPK 3,91/4,00." />
   <meta property="og:image" content="assets/og-image.png" />
   <!-- TODO: Ganti og:url dengan URL GitHub Pages Anda -->
-  <meta property="og:url" content="https://[username].github.io/[repo-name]/" />
+  <meta property="og:url" content="https://braises.github.io/aufa-fahmi-azhar-s/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,7 +26,6 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
 
   <!-- Google Fonts: Sora + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,10 +43,16 @@
 </head>
 <body>
 
+  <!-- Skip link (aksesibilitas) -->
+  <a href="#hero" class="skip-link" data-i18n="nav.skip">Langsung ke konten</a>
+
   <!-- =========================================================
-       NAVBAR
+       NAVBAR — Floating Pill
   ========================================================== -->
-  <header class="navbar" role="banner">
+  <!-- Sentinel element untuk deteksi scroll -->
+  <div id="navSentinel" aria-hidden="true" style="position:absolute;top:0;left:0;height:1px;width:1px;pointer-events:none;"></div>
+
+  <header class="navbar" id="navbar" role="banner">
     <nav class="nav-container" aria-label="Navigasi utama">
       <!-- Logo / Brand -->
       <a href="#hero" class="nav-logo" aria-label="Kembali ke atas">
@@ -55,13 +60,17 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <ul class="nav-links" role="list">
+      <ul class="nav-links" id="navLinks" role="list">
+        <!-- Sliding active indicator (posisi dihitung JS) -->
+        <li aria-hidden="true" class="nav-indicator-wrap">
+          <span class="nav-indicator" id="navIndicator"></span>
+        </li>
         <li><a href="#tentang"    class="nav-link" data-i18n="nav.about">Tentang</a></li>
         <li><a href="#keahlian"   class="nav-link" data-i18n="nav.skills">Keahlian</a></li>
         <li><a href="#pengalaman" class="nav-link" data-i18n="nav.experience">Pengalaman</a></li>
         <li><a href="#proyek"     class="nav-link" data-i18n="nav.projects">Proyek</a></li>
         <li><a href="#sertifikasi" class="nav-link" data-i18n="nav.certs">Sertifikasi</a></li>
-        <li><a href="#bahasa"      class="nav-link" data-i18n="nav.lang">Bahasa</a></li>
+        <li><a href="#bahasa"     class="nav-link" data-i18n="nav.lang">Bahasa</a></li>
         <li><a href="#kontak"     class="nav-link" data-i18n="nav.contact">Kontak</a></li>
       </ul>
 
@@ -78,7 +87,7 @@
           <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
         </button>
 
-        <!-- Hamburger (Mobile) -->
+        <!-- Hamburger (Mobile / Collapsed) -->
         <button
           class="hamburger"
           id="hamburger"
@@ -93,7 +102,7 @@
       </div>
     </nav>
 
-    <!-- Mobile Menu -->
+    <!-- Mobile / Collapsed Menu Panel -->
     <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu navigasi mobile">
       <ul class="mobile-nav-links" role="list">
         <li><a href="#tentang"     class="mobile-nav-link" data-i18n="nav.about">Tentang</a></li>
@@ -127,7 +136,7 @@
         <noscript>Information Systems Graduate, Data Analyst &amp; IT Support</noscript>
       </div>
       <p class="hero-tagline reveal" data-i18n="hero.tagline">
-        Mengubah data menjadi wawasan bermakna dan solusi teknologi yang berdampak nyata.
+        Mengubah data menjadi keputusan yang lebih cerdas melalui analisis yang terukur dan solusi yang relevan.
       </p>
       <div class="hero-actions reveal">
         <a href="#proyek" class="btn btn-primary" data-i18n="hero.cta1">Lihat Proyek</a>
@@ -154,77 +163,151 @@
   ========================================================== -->
   <section class="section tentang" id="tentang" aria-labelledby="tentang-title">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-badge" data-i18n="about.badge">Tentang Saya</span>
-        <h2 class="section-title" id="tentang-title" data-i18n="about.title">Mengenal Lebih Dekat</h2>
-      </div>
 
-      <div class="tentang-grid">
+      <!-- ── Baris Atas: teks (kiri) + foto (kanan) ── -->
+      <div class="tentang-top">
 
-        <!-- Kolom Foto -->
-        <div class="tentang-photo reveal">
+        <!-- Kolom Kiri: header + bio + chip + tombol -->
+        <div class="tentang-left">
 
-          <!-- Dekorasi glassmorphism di belakang foto (orbs + panel kaca) -->
-          <div class="photo-deco" aria-hidden="true">
-            <div class="photo-orb photo-orb-1"></div>
-            <div class="photo-orb photo-orb-2"></div>
-            <div class="photo-orb photo-orb-3"></div>
-            <div class="photo-deco-glass"></div>
+          <!-- Badge status pill dengan titik hijau berdenyut -->
+          <div class="about-status-badge reveal" id="aboutStatusBadge">
+            <span class="about-status-dot" aria-hidden="true"></span>
+            <span data-i18n="about.status">Terbuka untuk Peluang Baru</span>
           </div>
 
-          <div class="photo-wrapper">
-            <!-- Gambar foto: ganti src bila foto sudah tersedia -->
-            <img
-              src="assets/foto.jpg"
-              alt="Foto Aufa Fahmi Azhar S"
-              class="photo-img"
-              loading="lazy"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <!-- Fallback: hanya muncul bila foto gagal dimuat -->
-            <div class="photo-fallback" style="display:none;" aria-hidden="true">
-              <i data-lucide="user"></i>
-              <p>Foto Profil</p>
-            </div>
-          </div>
+          <!-- h2 judul -->
+          <h2 class="tentang-heading reveal" id="tentang-title" data-i18n="about.title">Tentang Saya</h2>
 
-        </div>
+          <!-- Peran -->
+          <p class="tentang-role reveal">Data Analyst &amp; IT Support</p>
 
-        <!-- Kolom Bio -->
-        <div class="tentang-bio">
+          <!-- Subjudul muted: IPK & Cum Laude -->
+          <p class="tentang-sub reveal" data-i18n="about.sub">
+            Fresh Graduate Sistem Informasi&nbsp;•&nbsp;Cum Laude&nbsp;•&nbsp;IPK 3,91/4,00
+          </p>
+
+          <!-- Dua paragraf deskripsi -->
           <p class="bio-text reveal" data-i18n="about.bio1">
-            Saya lulusan S1 Sistem Informasi Universitas Buana Perjuangan Karawang. 
-            Minat saya ada pada analisis data, pengelolaan database, dan dukungan teknologi informasi. 
+            Saya lulusan S1 Sistem Informasi Universitas Buana Perjuangan Karawang.
+            Minat saya ada pada analisis data, pengelolaan database, dan dukungan teknologi informasi.
             Lewat tugas akhir, saya mengelompokkan 2.795 rumah sakit di Indonesia dengan K-Means dan Python untuk melihat ketimpangan kapasitas pelayanan.
           </p>
           <p class="bio-text reveal" data-i18n="about.bio2">
-            Pengalaman magang IT dan dua tahun di industri manufaktur membuat saya terbiasa bekerja sesuai prosedur, teliti, dan solid dalam tim. 
+            Pengalaman magang IT dan dua tahun di industri manufaktur membuat saya terbiasa bekerja sesuai prosedur, teliti, dan solid dalam tim.
             Saat ini saya terbuka untuk peluang kerja dan magang di bidang data, IT support, dan sistem informasi.
           </p>
 
-          <!-- Statistik -->
-          <div class="stats-grid reveal">
-            <div class="stat-card">
-              <span class="stat-number">3,91</span>
-              <span class="stat-label" data-i18n="about.stat1">IPK / 4,00</span>
+          <!-- Chip-chip -->
+          <div class="about-chips reveal" aria-label="Label ringkasan profil">
+            <span class="about-chip" data-i18n="about.chip1">Portofolio Pribadi</span>
+            <span class="about-chip" data-i18n="about.chip2">Pengalaman Magang</span>
+            <span class="about-chip" data-i18n="about.chip3">Fresh Graduate S1</span>
+          </div>
+
+          <!-- Tombol aksi -->
+          <div class="about-actions reveal">
+            <a
+              href="assets/CV-Aufa-Fahmi-Azhar-S.pdf"
+              class="btn btn-primary about-btn-cv"
+              download
+              aria-label="Unduh CV Aufa Fahmi Azhar S"
+              id="aboutBtnCV"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="about.btnCV">Unduh CV</span>
+            </a>
+            <a href="#kontak" class="btn btn-outline about-btn-contact" data-i18n="about.btnContact">
+              Hubungi Saya
+            </a>
+          </div>
+
+        </div><!-- /tentang-left -->
+
+        <!-- Kolom Kanan: foto dengan dekorasi kaca -->
+        <div class="tentang-photo reveal">
+
+          <!--
+            .photo-stage: wrapper tunggal yang menentukan ukuran dan posisi.
+            Panel kaca (.photo-deco) dan foto (.photo-wrapper) keduanya
+            di-position relatif terhadap stage ini — panel tidak pernah
+            bergeser dari foto betapapun lebarnya layar.
+          -->
+          <div class="photo-stage">
+
+            <!-- Panel kaca miring di BELAKANG foto -->
+            <div class="photo-deco" aria-hidden="true">
+              <div class="photo-orb photo-orb-1"></div>
+              <div class="photo-orb photo-orb-2"></div>
+              <div class="photo-orb photo-orb-3"></div>
+              <div class="photo-deco-glass"></div>
             </div>
-            <div class="stat-card">
-              <span class="stat-number" data-i18n="about.stat2label">Cum Laude</span>
-              <span class="stat-label" data-i18n="about.stat2">Predikat Kelulusan</span>
+
+            <!-- Foto di DEPAN panel -->
+            <div class="photo-wrapper">
+              <img
+                src="assets/foto.jpg"
+                alt="Foto Aufa Fahmi Azhar S"
+                class="photo-img"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <!-- Fallback: hanya muncul bila foto gagal dimuat -->
+              <div class="photo-fallback" style="display:none;" aria-hidden="true">
+                <i data-lucide="user"></i>
+                <p>Foto Profil</p>
+              </div>
             </div>
-            <div class="stat-card">
-              <span class="stat-number">2026</span>
-              <span class="stat-label" data-i18n="about.stat3">Tahun Lulus</span>
+
+          </div><!-- /photo-stage -->
+
+        </div><!-- /tentang-photo -->
+
+      </div><!-- /tentang-top -->
+
+      <!-- ── Baris Bawah: Pendekatan & Nilai Tambah ── -->
+      <div class="tentang-bottom reveal">
+        <h3 class="tentang-bottom-title" data-i18n="about.strengths.title">Pendekatan &amp; Nilai Tambah</h3>
+
+        <div class="tentang-strengths">
+
+          <!-- Item 1: Berorientasi pada Data -->
+          <div class="strength-item">
+            <div class="strength-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             </div>
-            <div class="stat-card">
-              <span class="stat-number" id="statCertCount">3</span>
-              <span class="stat-label" data-i18n="about.stat4">Bahasa</span>
+            <div class="strength-body">
+              <h4 class="strength-title" data-i18n="about.strengths.s1.title">Berorientasi pada Data</h4>
+              <p class="strength-desc" data-i18n="about.strengths.s1.desc">Terbiasa membersihkan, mengolah, dan memvisualisasikan data dengan Python dan Excel (PivotTable, dashboard, VBA) untuk menemukan pola yang berguna.</p>
             </div>
           </div>
-        </div>
 
-      </div>
-    </div>
+          <!-- Item 2: Teliti & Disiplin Prosedur -->
+          <div class="strength-item">
+            <div class="strength-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div class="strength-body">
+              <h4 class="strength-title" data-i18n="about.strengths.s2.title">Teliti &amp; Disiplin Prosedur</h4>
+              <p class="strength-desc" data-i18n="about.strengths.s2.desc">Pengalaman di lingkungan manufaktur membentuk ketelitian dan kebiasaan bekerja sesuai standar kualitas.</p>
+            </div>
+          </div>
+
+          <!-- Item 3: Cepat Belajar -->
+          <div class="strength-item">
+            <div class="strength-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="strength-body">
+              <h4 class="strength-title" data-i18n="about.strengths.s3.title">Cepat Belajar</h4>
+              <p class="strength-desc" data-i18n="about.strengths.s3.desc">Terus menambah kompetensi lewat pelatihan, seperti Odoo ERP dan bootcamp Excel Expert.</p>
+            </div>
+          </div>
+
+        </div><!-- /tentang-strengths -->
+      </div><!-- /tentang-bottom -->
+
+    </div><!-- /container -->
   </section>
 
   <!-- =========================================================
@@ -574,64 +657,29 @@
         <p class="section-desc" data-i18n="exp.desc">Perjalanan profesional yang membentuk keahlian saya</p>
       </div>
 
-      <div class="timeline" role="list">
-
-        <!-- IT Intern -->
-        <article class="timeline-item reveal" role="listitem">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role" data-i18n="exp.job1.role">IT Intern</h3>
-                <p class="timeline-company">PT Combek Berkah Sejahtera</p>
-              </div>
-              <span class="timeline-period" data-i18n="exp.job1.period">Okt 2024 – Jan 2025</span>
-            </div>
-            <ul class="timeline-desc" role="list">
-              <li data-i18n="exp.job1.desc1">Memberikan dukungan teknis IT dan pemeliharaan infrastruktur jaringan.</li>
-              <li data-i18n="exp.job1.desc2">Mengelola sistem informasi dan dokumentasi operasional perusahaan.</li>
-              <li data-i18n="exp.job1.desc3">Mendapatkan penilaian kinerja <strong>"Sangat Baik"</strong> dari supervisi.</li>
-            </ul>
-            <span class="timeline-badge" data-i18n="exp.job1.badge">⭐ Sangat Baik</span>
+      <!-- =========================================================
+           PENGALAMAN — Timeline Zigzag
+           Markup statis di bawah ditampilkan jika JS gagal dimuat.
+           JS (initExperience) akan mengganti ini saat DOMContentLoaded.
+      ========================================================== -->
+      <div class="exp-timeline" id="expTimeline" aria-label="Timeline pengalaman kerja">
+        <!-- JS mengganti konten ini -->
+        <noscript>
+          <div class="exp-fallback">
+            <article>
+              <h3>PT Combek Berkah Sejahtera</h3>
+              <p>IT Intern — Okt 2024 – Jan 2025</p>
+            </article>
+            <article>
+              <h3>PT JTEKT Indonesia</h3>
+              <p>Operator Assembly — Mar 2022 – Sep 2022</p>
+            </article>
+            <article>
+              <h3>PT Yamaha Indonesia Motor Manufacturing West Java</h3>
+              <p>Operator Painting — Jan 2020 – Jan 2022</p>
+            </article>
           </div>
-        </article>
-
-        <!-- Operator Assembly -->
-        <article class="timeline-item reveal" role="listitem">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role" data-i18n="exp.job2.role">Operator Assembly</h3>
-                <p class="timeline-company">PT JTEKT Indonesia</p>
-              </div>
-              <span class="timeline-period" data-i18n="exp.job2.period">Mar 2022 – Sep 2022</span>
-            </div>
-            <ul class="timeline-desc" role="list">
-              <li data-i18n="exp.job2.desc1">Melakukan perakitan komponen otomotif sesuai standar kualitas produksi.</li>
-              <li data-i18n="exp.job2.desc2">Menjaga ketelitian dan kedisiplinan dalam lini produksi bertekanan tinggi.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Operator Painting -->
-        <article class="timeline-item reveal" role="listitem">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role" data-i18n="exp.job3.role">Operator Painting</h3>
-                <p class="timeline-company">PT Yamaha Indonesia Motor Manufacturing West Java</p>
-              </div>
-              <span class="timeline-period" data-i18n="exp.job3.period">Jan 2020 – Jan 2022</span>
-            </div>
-            <ul class="timeline-desc" role="list">
-              <li data-i18n="exp.job3.desc1">Menjalankan proses pengecatan komponen motor sesuai prosedur standar pabrik.</li>
-              <li data-i18n="exp.job3.desc2">Memastikan konsistensi kualitas produk dalam volume produksi tinggi.</li>
-            </ul>
-          </div>
-        </article>
-
+        </noscript>
       </div>
     </div>
   </section>
@@ -723,7 +771,7 @@
       <div class="section-header reveal">
         <span class="section-badge" data-i18n="cert.badge">Sertifikasi</span>
         <h2 class="section-title" id="sertifikasi-title" data-i18n="cert.title">Sertifikasi Pilihan</h2>
-        <p class="section-desc" data-i18n="cert.desc">Pelatihan, sertifikasi bahasa, dan hak kekayaan intelektual yang saya miliki.</p>
+        <p class="section-desc" data-i18n="cert.desc">Pelatihan, sertifikasi bahasa, kepanitiaan, dan hak kekayaan intelektual yang saya miliki.</p>
       </div>
 
       <!--
@@ -743,12 +791,20 @@
             <p>British Council · Maret 2026</p>
           </div>
           <div class="cert-card-static">
-            <h3>Transformasi Digital Industri 4.0 bersama Odoo ERP</h3>
-            <p>FIKOM UBP Karawang · Juni 2025</p>
+            <h3>Workshop Transformasi Digital Industri 4.0 bersama Odoo ERP</h3>
+            <p>Universitas Buana Perjuangan Karawang · Juni 2025</p>
           </div>
           <div class="cert-card-static">
             <h3>Pencatatan Ciptaan: Edukasi Pencegahan Scam bagi Warga Desa Pasirmukti</h3>
             <p>Dirjen Kekayaan Intelektual, Kemenkumham RI · 2025</p>
+          </div>
+          <div class="cert-card-static">
+            <h3>Panitia Upgrading HIMASI 2024</h3>
+            <p>HIMASI · Karawang · Juni 2024</p>
+          </div>
+          <div class="cert-card-static">
+            <h3>SIBootcamp: Desain UI/UX</h3>
+            <p>HIMASI &amp; FIKOM UBP Karawang · April &ndash; Juni 2024</p>
           </div>
         </noscript>
 

@@ -7,8 +7,7 @@
  *  - Hamburger / mobile menu
  *  - Smooth-scroll active nav link tracking
  *  - Scroll reveal (IntersectionObserver)
- *  - Typing effect for hero roles
- *  - Hero canvas particles
+ *  - Hero animation pause observer (IntersectionObserver + visibilitychange)
  *  - Mouse-follow glow (disabled on touch devices)
  *  - PCA cluster canvas illustration
  *  - Back-to-top button
@@ -30,11 +29,14 @@ const i18n = {
     'nav.certs':      'Sertifikasi',
     'nav.contact':    'Kontak',
     /* Hero */
-    'hero.greeting':    '👋 Halo, saya',
-    'hero.rolePrefix':  'Seorang ',
-    'hero.tagline':     'Mengubah data menjadi keputusan yang lebih cerdas melalui analisis yang terukur dan solusi yang relevan.',
-    'hero.cta1':        'Lihat Proyek',
-    'hero.cta2':        'Unduh CV',
+    'hero.intro':              '👋 Halo, nama saya Aufa Fahmi Azhar S dan saya seorang',
+    'hero.location':           'Berbasis di Karawang, Indonesia',
+    'hero.card.analyze.title': 'Analyze',
+    'hero.card.analyze.sub':   'Python, R Studio, Excel',
+    'hero.card.code.title':    'Code',
+    'hero.card.code.sub':      'PHP, Laravel, MySQL',
+    'hero.card.design.title':  'Design',
+    'hero.card.design.sub':    'UI/UX dengan Figma',
     /* About */
     'about.title':      'Tentang Saya',
     'about.status':     'Terbuka untuk Peluang Baru',
@@ -102,22 +104,18 @@ const i18n = {
     'exp.hint.touch':     'Ketuk untuk detail',
     'exp.hint.open':      'Ketuk untuk menutup',
     /* Projects */
-    'proj.badge':     'Proyek',
-    'proj.title':     'Proyek Pilihan',
-    'proj.desc':      'Karya riset terapan sebagai Tugas Akhir',
-    'proj.type':      'Tugas Akhir · 2026',
-    'proj.name':      'Implementasi K-Means untuk Mengelompokkan Rumah Sakit di Indonesia Berdasarkan Kapasitas Pelayanan',
-    'proj.desc2':     'Penelitian ini mengklasifikasikan 2.795 rumah sakit di Indonesia (dari 3.155 data awal setelah pembersihan outlier) ke dalam tiga klaster kapasitas layanan menggunakan algoritma K-Means dengan validasi Elbow Method (k=3) dan Silhouette Coefficient 0,5367.',
-    'proj.stat1':     'Data Awal',
-    'proj.stat2':     'Data Bersih',
-    'proj.stat3':     'Silhouette Score',
-    'proj.stat4':     'Klaster Optimal',
-    'proj.cluster1':  'Klaster Rendah',
-    'proj.cluster2':  'Klaster Sedang',
-    'proj.cluster3':  'Klaster Tinggi',
-    'proj.btn1':      'Repositori',
-    'proj.btn2':      'Laporan',
-    'proj.canvasNote':'',
+    'proj.badge':         'Proyek',
+    'proj.title':         'Proyek Pilihan',
+    'proj.desc':          'Proyek akademik yang pernah saya kerjakan',
+    'proj.hub.closed':    'Pilih Proyek',
+    'proj.hub.openAria':  'Buka pilihan proyek',
+    'proj.hub.closeAria': 'Tutup pilihan proyek',
+    'proj.radialAria':    'Daftar proyek',
+    'proj.media.photo':   'Foto',
+    'proj.media.viz':     'Visualisasi',
+    'proj.media.tabAria': 'Tipe tampilan media proyek',
+    'proj.zoomAria':      'Perbesar foto proyek',
+    'proj.canvasNote':    '',
     /* Certifications — header */
     'cert.badge':            'Sertifikasi',
     'cert.title':            'Sertifikasi Pilihan',
@@ -192,11 +190,14 @@ const i18n = {
     'nav.certs':      'Certifications',
     'nav.contact':    'Contact',
     /* Hero */
-    'hero.greeting':    '👋 Hi, I\'m',
-    'hero.rolePrefix':  'A ',
-    'hero.tagline':     'Turning data into smarter decisions through thoughtful analysis and relevant solutions.',
-    'hero.cta1':        'View Projects',
-    'hero.cta2':        'Download CV',
+    'hero.intro':              '👋 Hi, my name is Aufa Fahmi Azhar S and I am a',
+    'hero.location':           'Based in Karawang, Indonesia',
+    'hero.card.analyze.title': 'Analyze',
+    'hero.card.analyze.sub':   'Python, R Studio, Excel',
+    'hero.card.code.title':    'Code',
+    'hero.card.code.sub':      'PHP, Laravel, MySQL',
+    'hero.card.design.title':  'Design',
+    'hero.card.design.sub':    'UI/UX with Figma',
     /* About */
     'about.title':      'About Me',
     'about.status':     'Open to New Opportunities',
@@ -264,22 +265,18 @@ const i18n = {
     'exp.hint.touch':     'Tap for details',
     'exp.hint.open':      'Tap to close',
     /* Projects */
-    'proj.badge':     'Projects',
-    'proj.title':     'Featured Project',
-    'proj.desc':      'Applied research as a final-year thesis',
-    'proj.type':      'Final Thesis · 2026',
-    'proj.name':      'K-Means Implementation for Clustering Indonesian Hospitals Based on Service Capacity',
-    'proj.desc2':     'This study classified 2,795 hospitals in Indonesia (from 3,155 initial records after outlier removal) into three service-capacity clusters using the K-Means algorithm, validated by the Elbow Method (k=3) and a Silhouette Coefficient of 0.5367.',
-    'proj.stat1':     'Initial Records',
-    'proj.stat2':     'Clean Records',
-    'proj.stat3':     'Silhouette Score',
-    'proj.stat4':     'Optimal Clusters',
-    'proj.cluster1':  'Low Cluster',
-    'proj.cluster2':  'Medium Cluster',
-    'proj.cluster3':  'High Cluster',
-    'proj.btn1':      'Repository',
-    'proj.btn2':      'Report',
-    'proj.canvasNote':'⚠️ Decorative illustration — not actual research data',
+    'proj.badge':         'Projects',
+    'proj.title':         'Featured Project',
+    'proj.desc':          'Academic projects I have worked on.',
+    'proj.hub.closed':    'Choose Project',
+    'proj.hub.openAria':  'Open project selector',
+    'proj.hub.closeAria': 'Close project selector',
+    'proj.radialAria':    'Project list',
+    'proj.media.photo':   'Photo',
+    'proj.media.viz':     'Visualization',
+    'proj.media.tabAria': 'Project media view tabs',
+    'proj.zoomAria':      'Enlarge project photo',
+    'proj.canvasNote':    '⚠️ Decorative illustration — not actual research data',
     /* Certifications — header */
     'cert.badge':            'Certifications',
     'cert.title':            'Selected Certifications',
@@ -440,14 +437,6 @@ const ABOUT = {
 };
 
 /* ============================================================
-   TYPING ROLES — localized
-   ============================================================ */
-const typingRoles = {
-  id: ['Information Systems Graduate', 'Data Analyst', 'IT Support'],
-  en: ['Information Systems Graduate', 'Data Analyst', 'IT Support'],
-};
-
-/* ============================================================
    STATE
    ============================================================ */
 let currentLang  = 'id';
@@ -517,6 +506,8 @@ function applyLang(lang) {
   refreshLangCards();
   // Re-render experience cards dengan bahasa baru
   if (typeof window._refreshExpLang === 'function') window._refreshExpLang();
+  // Re-render projects dengan bahasa baru
+  if (typeof window._refreshProjectsLang === 'function') window._refreshProjectsLang();
   // Refresh nav indicator after text width changes
   if (typeof window._navRefreshIndicator === 'function') {
     requestAnimationFrame(() => window._navRefreshIndicator());
@@ -530,8 +521,6 @@ function initLang() {
 
 document.getElementById('langToggle').addEventListener('click', () => {
   applyLang(currentLang === 'id' ? 'en' : 'id');
-  // Restart typing effect in new language
-  startTyping();
 });
 
 /* ============================================================
@@ -797,173 +786,256 @@ const footerYearEl = document.getElementById('footerYear');
 if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
 
 /* ============================================================
-   TYPING EFFECT
+   HERO ANIMATION PAUSE OBSERVER
    ============================================================ */
-let typingTimer   = null;
-let typingIndex   = 0;
-let charIndex     = 0;
-let isDeleting    = false;
-
-function startTyping() {
-  // Clear any existing timer
-  if (typingTimer) clearTimeout(typingTimer);
-  typingIndex = 0; charIndex = 0; isDeleting = false;
-
-  const el = document.getElementById('typingText');
-  if (!el) return;
-  el.textContent = '';
-  typeStep(el);
-}
-
-function typeStep(el) {
-  const roles   = typingRoles[currentLang] || typingRoles.id;
-  const current = roles[typingIndex % roles.length];
-
-  if (isDeleting) {
-    el.textContent = current.substring(0, charIndex - 1);
-    charIndex--;
-  } else {
-    el.textContent = current.substring(0, charIndex + 1);
-    charIndex++;
+function initHeroPerformance() {
+  const hero = document.getElementById('beranda');
+  if (!hero) return;
+  if (navigator.connection?.saveData) { hero.classList.add('no-float'); return; }
+  let inView = true;
+  const sync = () => hero.classList.toggle('is-paused', !inView || document.hidden);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.05 }).observe(hero);
   }
-
-  let speed = isDeleting ? 60 : 100;
-
-  if (!isDeleting && charIndex === current.length) {
-    // Pause before deleting
-    speed = 2200;
-    isDeleting = true;
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    typingIndex++;
-    speed = 400;
-  }
-
-  typingTimer = setTimeout(() => typeStep(el), speed);
+  document.addEventListener('visibilitychange', sync);
 }
 
 /* ============================================================
-   HERO CANVAS PARTICLES
+   PROJECTS CONFIG & RADIAL SELECTOR
    ============================================================ */
-function initHeroCanvas() {
-  const canvas = document.getElementById('heroCanvas');
+const PROJECTS_UI = {
+  hideRadialWhenSingle: false,
+};
+
+/**
+ * Registry ikon inline SVG (aria-hidden="true").
+ * Kunci yang didukung: cluster, chart, database, code, globe,
+ * cpu, layers, shield, sparkles, file, truck.
+ * Jika kunci tidak dikenal, huruf pertama judul proyek ditampilkan.
+ */
+const PROJECT_ICONS = {
+  cluster:  `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="15" r="3"/><circle cx="15" cy="8" r="2.5"/><circle cx="18" cy="17" r="2"/><path d="M9.5 13.5L13 10"/><path d="M16.2 10.2l1.2 4.8"/><path d="M10 15.8l6 1"/></svg>`,
+  chart:    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16l4-5 4 3 5-7"/></svg>`,
+  database: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>`,
+  code:     `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+  globe:    `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  cpu:      `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
+  layers:   `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+  shield:   `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  sparkles: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>`,
+  file:     `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+  truck:    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
+};
+const PROJECT_CLOSE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+const PROJECT_ARROW_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+
+/* ============================================================
+   CARA MENAMBAH PROYEK
+   ─────────────────────────────────────────────────────────────
+   1. Salin objek template di bawah ke dalam array PROJECTS.
+   2. Isi semua field dalam dua bahasa ({ id: '...', en: '...' }).
+   3. Pilih kunci ikon dari registry PROJECT_ICONS:
+      cluster | chart | database | code | globe | cpu | layers | shield | sparkles | file | truck
+   4. Isi foto: pada array media, ubah driveId item bertipe "image"
+      dengan ID file Google Drive yang dibagikan sebagai
+      "Siapa saja yang memiliki link" (ID = bagian antara /d/ dan /view),
+      atau biarkan kosong ("") untuk menampilkan placeholder merah.
+      Anda boleh menambah beberapa item "image" lagi jika proyek punya
+      lebih dari satu foto (tab "Foto" akan muncul otomatis).
+      Proyek kedua ("zolzamiz") di array PROJECTS dapat dijadikan contoh
+      proyek dengan banyak gambar.
+   5. Isi links hanya jika ada tautan asli (GitHub, laporan, demo);
+      kosongkan array ([]) jika belum ada.
+   6. Urutan objek di array = urutan node di pemilih radial.
+   7. Tidak perlu mengubah HTML atau CSS.
+   8. Maksimal 8 proyek untuk tampilan terbaik.
+   9. Setiap proyek wajib memiliki minimal satu item bertipe "image".
+
+   TEMPLATE SIAP SALIN:
+   {
+     id:         'slug-proyek',
+     icon:       'code',
+     shortTitle: { id: 'Judul Singkat', en: 'Short Title' },
+     badge:      { id: 'Kategori · Tahun', en: 'Category · Year' },
+     tags:       ['Tag 1', 'Tag 2'],
+     title:      { id: 'Judul Proyek', en: 'Project Title' },
+     description:{ id: 'Deskripsi singkat proyek.', en: 'Short project description.' },
+     stats: [
+       { value: '100', label: { id: 'Metrik Utama', en: 'Primary Metric' }, group: 'primary' },
+       { value: '50%', label: { id: 'Metrik Tambahan', en: 'Secondary Metric' }, group: 'secondary', tone: 'low' },
+     ],
+     links: [
+       // { label: { id: 'Repositori', en: 'Repository' }, url: 'https://github.com/...' },
+     ],
+     media: [
+       {
+         type:    'image',
+         driveId: '',
+         alt:     { id: 'Foto proyek', en: 'Project photo' },
+         caption: { id: '', en: '' },
+       },
+     ],
+   },
+   ============================================================ */
+const PROJECTS = [
+  {
+    id:         'kmeans-rumah-sakit',
+    icon:       'cluster',
+    shortTitle: { id: 'K-Means Rumah Sakit', en: 'Hospital K-Means' },
+    badge:      { id: 'Tugas Akhir · 2026', en: 'Final Thesis · 2026' },
+    tags:       ['Python', 'Scikit-learn', 'K-Means', 'PCA'],
+    title: {
+      id: 'Implementasi K-Means untuk Mengelompokkan Rumah Sakit di Indonesia Berdasarkan Kapasitas Pelayanan',
+      en: 'K-Means Implementation for Clustering Indonesian Hospitals Based on Service Capacity',
+    },
+    description: {
+      id: 'Penelitian ini mengklasifikasikan 2.795 rumah sakit di Indonesia (dari 3.155 data awal setelah pembersihan outlier) ke dalam tiga klaster kapasitas layanan menggunakan algoritma K-Means dengan validasi Elbow Method (k=3) dan Silhouette Coefficient 0,5367.',
+      en: 'This study classified 2,795 hospitals in Indonesia (from 3,155 initial records after outlier removal) into three service-capacity clusters using the K-Means algorithm, validated by the Elbow Method (k=3) and a Silhouette Coefficient of 0.5367.',
+    },
+    stats: [
+      { value: '3.155',  label: { id: 'Data Awal', en: 'Initial Records' },         group: 'primary' },
+      { value: '2.795',  label: { id: 'Data Bersih', en: 'Clean Records' },         group: 'primary' },
+      { value: '0,5367', label: { id: 'Silhouette Score', en: 'Silhouette Score' }, group: 'primary' },
+      { value: 'k = 3',  label: { id: 'Klaster Optimal', en: 'Optimal Clusters' },  group: 'primary' },
+      { value: '81,04%', label: { id: 'Klaster Rendah', en: 'Low Cluster' },        group: 'secondary', tone: 'low' },
+      { value: '18,71%', label: { id: 'Klaster Sedang', en: 'Medium Cluster' },     group: 'secondary', tone: 'mid' },
+      { value: '0,25%',  label: { id: 'Klaster Tinggi', en: 'High Cluster' },       group: 'secondary', tone: 'high' },
+    ],
+    links: [],
+    media: [
+      {
+        type:    'image',
+        driveId: '',
+        alt:     {
+          id: 'Foto proyek tugas akhir K-Means pengelompokan rumah sakit',
+          en: 'Final thesis project photo on K-Means hospital clustering',
+        },
+        caption: { id: '', en: '' },
+      },
+      {
+        type: 'scatter',
+      },
+    ],
+  },
+  {
+    id:         'zolzamiz',
+    icon:       'truck',
+    shortTitle: { id: 'Zolzamiz', en: 'Zolzamiz' },
+    badge:      { id: 'Proyek Mata Kuliah · Pemasaran Digital', en: 'Course Project · Digital Marketing' },
+    tags:       ['PHP', 'MySQL', 'Bootstrap 5', 'JavaScript'],
+    title: {
+      id: 'Zolzamiz Express: Sistem Pelacakan & Manajemen Pengiriman Barang',
+      en: 'Zolzamiz Express: Shipment Tracking & Management System',
+    },
+    description: {
+      id: 'Sistem berbasis web untuk mempermudah pelacakan dan manajemen pengiriman barang oleh perusahaan ekspedisi, dengan dua antarmuka: pelanggan dan admin. Pelanggan memasukkan nomor resi lalu melihat status, informasi pengirim dan penerima, deskripsi barang, serta riwayat pengiriman dalam vertical timeline pada modal interaktif, tanpa login. Admin masuk lewat login berbasis session PHP untuk mengelola data pengiriman (tambah, edit, hapus), mencari berdasarkan nomor resi, dan mengelola riwayat tiap resi yang otomatis tampil di halaman pelacakan pelanggan.',
+      en: 'A web-based system that simplifies shipment tracking and management for an express delivery company, with two interfaces: customer and admin. Customers enter a tracking number and see the status, sender and receiver information, item description, and a vertical-timeline shipping history in an interactive modal, with no login required. Admins sign in through PHP session-based authentication to manage shipment data (add, edit, delete), search by tracking number, and manage each shipment\'s history, which automatically appears on the customer\'s tracking page.',
+    },
+    stats: [
+      { value: '4', label: { id: 'Layanan', en: 'Services' }, group: 'primary' },
+      { value: '2', label: { id: 'Antarmuka', en: 'Interfaces' }, group: 'primary' },
+      { value: '2', label: { id: 'Tabel Database', en: 'Database Tables' }, group: 'primary' },
+      { value: '3', label: { id: 'Operasi CRUD', en: 'CRUD Operations' }, group: 'secondary' },
+      { value: '2', label: { id: 'Badge Status', en: 'Status Badges' }, group: 'secondary' },
+    ],
+    links: [
+      // TODO: isi url repo/demo jika ada
+    ],
+    media: [
+      {
+        type:    'image',
+        driveId: '16N675IP_2feNq1zQjLn8vZWpWopizxPe', // TODO: isi driveId screenshot ke-1 dari Google Drive
+        alt: {
+          id: 'Halaman pelacakan: form nomor resi dan tentang kami',
+          en: 'Tracking page: tracking number form and about us',
+        },
+        caption: {
+          id: 'Halaman pelacakan: form nomor resi dan tentang kami',
+          en: 'Tracking page: tracking number form and about us',
+        },
+      },
+      {
+        type:    'image',
+        driveId: '18kJDuOev35rJ92CjK2o_5YZejzSBC7H9', // TODO: isi driveId screenshot ke-2 dari Google Drive
+        alt: {
+          id: 'Riwayat pengiriman dalam bentuk vertical timeline',
+          en: 'Shipment history as a vertical timeline',
+        },
+        caption: {
+          id: 'Riwayat pengiriman dalam bentuk vertical timeline',
+          en: 'Shipment history as a vertical timeline',
+        },
+      },
+      {
+        type:    'image',
+        driveId: '1-ymTYVHU5Zjyi_mRm6CtjJOvYIr061dL', // TODO: isi driveId screenshot ke-3 dari Google Drive
+        alt: {
+          id: 'Section layanan: Express, Cargo, Same Day Delivery, Internasional',
+          en: 'Services section: Express, Cargo, Same Day Delivery, International',
+        },
+        caption: {
+          id: 'Section layanan: Express, Cargo, Same Day Delivery, Internasional',
+          en: 'Services section: Express, Cargo, Same Day Delivery, International',
+        },
+      },
+      {
+        type:    'image',
+        driveId: '1OqZTMl9TY190SZCV5S0aN2zcjKsBlO8-', // TODO: isi driveId screenshot ke-4 dari Google Drive
+        alt: {
+          id: 'Halaman login admin',
+          en: 'Admin login page',
+        },
+        caption: {
+          id: 'Halaman login admin',
+          en: 'Admin login page',
+        },
+      },
+      {
+        type:    'image',
+        driveId: '1U9bQBDhPugMdNaIk3evuZ8C3FsHgs1uT', // TODO: isi driveId screenshot ke-5 dari Google Drive
+        alt: {
+          id: 'Dashboard admin: tabel pengiriman, pencarian resi, badge status',
+          en: 'Admin dashboard: shipment table, tracking number search, status badges',
+        },
+        caption: {
+          id: 'Dashboard admin: tabel pengiriman, pencarian resi, badge status',
+          en: 'Admin dashboard: shipment table, tracking number search, status badges',
+        },
+      },
+      {
+        type:    'image',
+        driveId: '1DVF6undfEmgpFCOAnVbzZV3kiRsMYiys', // TODO: isi driveId screenshot ke-6 dari Google Drive
+        alt: {
+          id: 'Manajemen CRUD: modal tambah, edit, dan konfirmasi hapus',
+          en: 'CRUD management: add and edit modal and delete confirmation',
+        },
+        caption: {
+          id: 'Manajemen CRUD: modal tambah, edit, dan konfirmasi hapus',
+          en: 'CRUD management: add and edit modal and delete confirmation',
+        },
+      },
+    ],
+  },
+];
+
+/* ============================================================
+   CLUSTER PCA CANVAS (decorative illustration, re-runnable)
+   ============================================================ */
+function runScatterCanvas(canvas, isSectionVisibleFn) {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  // Respect reduced-motion
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) return;
-
-  let W, H, particles;
-
-  function resize() {
-    W = canvas.width  = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
+  if (canvas._rafId) {
+    cancelAnimationFrame(canvas._rafId);
+    canvas._rafId = null;
   }
-
-  function createParticles() {
-    const count = Math.min(60, Math.floor(W * H / 14000));
-    particles = Array.from({ length: count }, () => ({
-      x:  Math.random() * W,
-      y:  Math.random() * H,
-      r:  Math.random() * 2 + 0.5,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      a:  Math.random() * 0.5 + 0.1,
-    }));
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    // Draw connecting lines
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 110) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(225,6,0,${0.12 * (1 - dist / 110)})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Draw dots
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(225,6,0,${p.a})`;
-      ctx.fill();
-
-      // Move
-      p.x += p.vx;
-      p.y += p.vy;
-
-      // Wrap around edges
-      if (p.x < 0) p.x = W;
-      if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H;
-      if (p.y > H) p.y = 0;
-    });
-  }
-
-  let raf;
-  function loop() { draw(); raf = requestAnimationFrame(loop); }
-
-  window.addEventListener('resize', () => {
-    resize();
-    createParticles();
-  });
-
-  resize();
-  createParticles();
-  loop();
-}
-
-/* ============================================================
-   MOUSE GLOW (desktop only)
-   ============================================================ */
-function initMouseGlow() {
-  const glow = document.getElementById('heroGlow');
-  if (!glow || isTouchDevice()) {
-    if (glow) glow.style.display = 'none';
-    return;
-  }
-
-  const hero = document.querySelector('.hero');
-  hero.addEventListener('mousemove', e => {
-    const rect  = hero.getBoundingClientRect();
-    const x     = e.clientX - rect.left;
-    const y     = e.clientY - rect.top;
-    glow.style.left = x + 'px';
-    glow.style.top  = y + 'px';
-  }, { passive: true });
-}
-
-/* ============================================================
-   CLUSTER PCA CANVAS (decorative illustration)
-   ============================================================ */
-function initClusterCanvas() {
-  const canvas = document.getElementById('clusterCanvas');
-  if (!canvas) return;
 
   const dpr = window.devicePixelRatio || 1;
   const SIZE = 360;
   canvas.width  = SIZE * dpr;
   canvas.height = SIZE * dpr;
-  canvas.style.width  = SIZE + 'px';
-  canvas.style.height = SIZE + 'px';
 
   const ctx = canvas.getContext('2d');
-  ctx.scale(dpr, dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  // Three clusters mirroring the actual proportions:
-  // Low: 81.04% (many small dots), Mid: 18.71%, High: 0.25% (a few)
   const clusters = [
     { cx: 160, cy: 220, spread: 90, count: 90, color: '#E10600', label: 'Rendah (81%)' },
     { cx: 240, cy: 120, spread: 50, count: 20, color: '#FF4D4D', label: 'Sedang (19%)' },
@@ -971,34 +1043,30 @@ function initClusterCanvas() {
   ];
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame     = 0;
-  let dots      = [];
+  let frame = 0;
+  const dots = [];
 
-  // Pre-generate dot positions
   clusters.forEach(cl => {
     for (let i = 0; i < cl.count; i++) {
       const angle  = Math.random() * Math.PI * 2;
       const radius = Math.random() * cl.spread;
       dots.push({
-        x:    cl.cx + Math.cos(angle) * radius,
-        y:    cl.cy + Math.sin(angle) * radius,
-        r:    Math.random() * 3 + 2,
-        color:cl.color,
-        phase:Math.random() * Math.PI * 2,
-        // Animation entrance
-        progress: 0,
-        delay: i * (reduced ? 0 : 8),
+        x:        cl.cx + Math.cos(angle) * radius,
+        y:        cl.cy + Math.sin(angle) * radius,
+        r:        Math.random() * 3 + 2,
+        color:    cl.color,
+        phase:    Math.random() * Math.PI * 2,
+        progress: reduced ? 1 : 0,
+        delay:    i * (reduced ? 0 : 6),
       });
     }
   });
 
   function drawBackground() {
-    // Dark card background
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
     ctx.fillStyle = isDark ? '#1C1C24' : '#F0F0F5';
     ctx.fillRect(0, 0, SIZE, SIZE);
 
-    // Grid lines
     ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)';
     ctx.lineWidth = 0.5;
     for (let i = 0; i <= SIZE; i += 36) {
@@ -1011,12 +1079,9 @@ function initClusterCanvas() {
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
     ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)';
     ctx.lineWidth   = 1;
-    // X-axis
     ctx.beginPath(); ctx.moveTo(20, SIZE - 20); ctx.lineTo(SIZE - 10, SIZE - 20); ctx.stroke();
-    // Y-axis
     ctx.beginPath(); ctx.moveTo(20, SIZE - 20); ctx.lineTo(20, 10); ctx.stroke();
 
-    // Labels
     ctx.fillStyle = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)';
     ctx.font      = '10px Inter, sans-serif';
     ctx.fillText('PC 1', SIZE - 32, SIZE - 6);
@@ -1036,33 +1101,29 @@ function initClusterCanvas() {
   }
 
   function animate() {
+    if (isSectionVisibleFn && !isSectionVisibleFn()) {
+      canvas._rafId = null;
+      return;
+    }
     frame++;
     ctx.clearRect(0, 0, SIZE, SIZE);
     drawBackground();
     drawAxes();
 
-    // Draw dots with entrance animation
     dots.forEach(dot => {
       if (frame > dot.delay) {
         dot.progress = Math.min(1, dot.progress + 0.04);
       }
       if (dot.progress === 0) return;
 
-      // Gentle float
       const float = reduced ? 0 : Math.sin(frame * 0.03 + dot.phase) * 1.5;
 
       ctx.globalAlpha = dot.progress;
       ctx.beginPath();
-      ctx.arc(
-        dot.x,
-        dot.y + float,
-        dot.r * dot.progress,
-        0, Math.PI * 2
-      );
+      ctx.arc(dot.x, dot.y + float, dot.r * dot.progress, 0, Math.PI * 2);
       ctx.fillStyle = dot.color;
       ctx.fill();
 
-      // Glow
       const grd = ctx.createRadialGradient(dot.x, dot.y + float, 0, dot.x, dot.y + float, dot.r * 3);
       grd.addColorStop(0, dot.color + '40');
       grd.addColorStop(1, dot.color + '00');
@@ -1075,17 +1136,660 @@ function initClusterCanvas() {
 
     drawLegend();
 
-    if (!reduced) requestAnimationFrame(animate);
+    if (!reduced) {
+      canvas._rafId = requestAnimationFrame(animate);
+    }
   }
+
+  canvas._resume = () => {
+    if (!canvas._rafId && !reduced) animate();
+  };
 
   animate();
 
-  // Re-draw on theme change (observe attribute)
-  new MutationObserver(() => {
-    frame = 0;
-    dots.forEach(d => { d.progress = 0; d.delay = 0; });
-    if (reduced) animate();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (!canvas._themeObs) {
+    canvas._themeObs = new MutationObserver(() => {
+      if (reduced) {
+        ctx.clearRect(0, 0, SIZE, SIZE);
+        drawBackground(); drawAxes(); drawLegend();
+        animate();
+      }
+    });
+    canvas._themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+}
+
+/* ============================================================
+   COUNTER ANIMATION FOR PROJECT STATS
+   ============================================================ */
+function animatePanelCounters(panelEl) {
+  if (!panelEl) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = panelEl.querySelectorAll('[data-target-val]');
+  els.forEach(el => {
+    const raw = el.getAttribute('data-target-val') || '';
+    if (reduced) {
+      el.textContent = raw;
+      return;
+    }
+    /* Match formats like "3.155", "0,5367", "81,04%", "18,71%" */
+    const match = raw.match(/^([^\d]*)([\d.,]+)([^\d]*)$/);
+    if (!match) {
+      el.textContent = raw;
+      return;
+    }
+    const prefix = match[1];
+    const numStr = match[2];
+    const suffix = match[3];
+    const hasComma = numStr.includes(',');
+    const hasDot   = numStr.includes('.');
+    const decimals = hasComma ? numStr.split(',')[1].length : 0;
+    const normalized = parseFloat(numStr.replace(/\./g, '').replace(',', '.'));
+    if (isNaN(normalized)) {
+      el.textContent = raw;
+      return;
+    }
+
+    const duration = 650;
+    const start = performance.now();
+    if (el._rafId) cancelAnimationFrame(el._rafId);
+
+    function step(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = normalized * eased;
+      let formatted;
+      if (decimals > 0) {
+        formatted = val.toFixed(decimals).replace('.', ',');
+      } else if (hasDot && normalized >= 1000) {
+        formatted = Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      } else {
+        formatted = Math.round(val).toString();
+      }
+      el.textContent = `${prefix}${formatted}${suffix}`;
+      if (p < 1) {
+        el._rafId = requestAnimationFrame(step);
+      } else {
+        el.textContent = raw;
+        el._rafId = null;
+      }
+    }
+    el._rafId = requestAnimationFrame(step);
+  });
+}
+
+/* ============================================================
+   INIT PROJECTS — Radial Selector + Detail Panel Deck
+   ============================================================ */
+function initProjects() {
+  const showcase = document.getElementById('projShowcase');
+  const section  = document.getElementById('proyek');
+  if (!showcase || !section || !Array.isArray(PROJECTS) || PROJECTS.length === 0) return;
+
+  const t = key => (i18n[currentLang] && i18n[currentLang][key] !== undefined)
+    ? i18n[currentLang][key]
+    : (i18n.id[key] || '');
+
+  const getProjectIcon = (iconKey, titleText) => {
+    if (PROJECT_ICONS[iconKey]) return PROJECT_ICONS[iconKey];
+    const firstChar = (titleText || 'P').trim().charAt(0).toUpperCase();
+    return `<span class="proj-node-letter" aria-hidden="true">${firstChar}</span>`;
+  };
+
+  const truncate = (str, max = 28) => {
+    if (!str) return '';
+    return str.length > max ? str.slice(0, max - 1).trimEnd() + '…' : str;
+  };
+
+  const total = PROJECTS.length;
+  if (total > 8) {
+    console.warn(`[Projects] Jumlah proyek (${total}) melebihi batas optimal 8 node; ukuran node dan radius disesuaikan secara proporsional.`);
+  }
+
+  const singleNoRadial = PROJECTS_UI.hideRadialWhenSingle && total === 1;
+  showcase.classList.toggle('is-single-no-radial', singleNoRadial);
+
+  let activeIdx   = 0;
+  let isOpen      = false;
+  let currentRot  = 0;
+  let inViewport  = false;
+  let autoOpened  = false;
+  const loadedImages = new Set();
+
+  /* ── Build HTML ── */
+  const angleStep = 360 / total;
+  const nodeSizeScale = total > 8 ? Math.max(36, Math.round(56 * (8 / total))) : null;
+
+  const nodesHTML = PROJECTS.map((proj, idx) => {
+    const angle   = idx * angleStep;
+    const stagger = idx * 70;
+    const title   = proj.title[currentLang] || proj.title.id || '';
+    const tip     = proj.shortTitle
+      ? (proj.shortTitle[currentLang] || proj.shortTitle.id || '')
+      : truncate(title, 28);
+    const iconSvg = getProjectIcon(proj.icon, title);
+
+    return `
+      <div class="proj-node${idx === 0 ? ' is-active' : ''}"
+           data-proj-idx="${idx}"
+           style="--angle: ${angle}deg; --stagger: ${stagger}ms;">
+        <div class="proj-node-inner">
+          <button class="proj-node-btn"
+                  type="button"
+                  role="tab"
+                  id="proj-tab-${proj.id}"
+                  aria-selected="${idx === 0 ? 'true' : 'false'}"
+                  aria-controls="proj-panel-${proj.id}"
+                  aria-label="${tip}"
+                  tabindex="${idx === 0 ? '0' : '-1'}">
+            ${iconSvg}
+          </button>
+          <span class="proj-node-tooltip" role="tooltip">${tip}</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  const panelsHTML = PROJECTS.map((proj, idx) => {
+    const title = proj.title[currentLang] || proj.title.id || '';
+    const badge = proj.badge ? (proj.badge[currentLang] || proj.badge.id || '') : '';
+    const desc  = proj.description ? (proj.description[currentLang] || proj.description.id || '') : '';
+    const short = proj.shortTitle ? (proj.shortTitle[currentLang] || proj.shortTitle.id || '') : truncate(title, 28);
+    const iconSvg = getProjectIcon(proj.icon, title);
+
+    const tagsHTML = (proj.tags || []).map(tag => `<span class="proj-tag">${tag}</span>`).join('');
+
+    const primaryStats = (proj.stats || []).filter(s => s.group !== 'secondary');
+    const secondaryStats = (proj.stats || []).filter(s => s.group === 'secondary');
+
+    const primaryHTML = primaryStats.length ? `
+      <div class="project-stats proj-stagger" style="--stat-cols:${primaryStats.length}">
+        ${primaryStats.map(s => `
+          <div class="proj-stat">
+            <span class="proj-stat-num" data-target-val="${s.value}">${s.value}</span>
+            <span class="proj-stat-label">${s.label[currentLang] || s.label.id || ''}</span>
+          </div>
+        `).join('')}
+      </div>` : '';
+
+    const secondaryHTML = secondaryStats.length ? `
+      <div class="cluster-results proj-stagger" style="--sec-cols:${secondaryStats.length}">
+        ${secondaryStats.map(s => {
+          const toneClass = s.tone === 'high' ? 'cluster-high' : (s.tone === 'mid' ? 'cluster-mid' : 'cluster-low');
+          return `
+            <div class="cluster-item ${toneClass}">
+              <span class="cluster-pct" data-target-val="${s.value}">${s.value}</span>
+              <span class="cluster-name">${s.label[currentLang] || s.label.id || ''}</span>
+            </div>`;
+        }).join('')}
+      </div>` : '';
+
+    const validLinks = (proj.links || []).filter(l => l.url && l.url.trim() !== '');
+    const linksHTML = validLinks.length ? `
+      <div class="project-links proj-stagger">
+        ${validLinks.map(l => `
+          <a href="${l.url}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+            <span>${l.label[currentLang] || l.label.id || ''}</span>
+            ${PROJECT_ARROW_ICON}
+          </a>
+        `).join('')}
+      </div>` : '';
+
+    const mediaList = Array.isArray(proj.media) ? proj.media : [];
+    const hasTabs   = mediaList.length > 1;
+    let photoCount  = 0;
+    let vizCount    = 0;
+
+    const tabsHTML = hasTabs ? `
+      <div class="proj-media-tabs" role="tablist" aria-label="${t('proj.media.tabAria')}">
+        ${mediaList.map((m, mIdx) => {
+          const isImg = m.type === 'image';
+          if (isImg) photoCount++; else vizCount++;
+          const baseLabel = isImg ? t('proj.media.photo') : t('proj.media.viz');
+          const multi = isImg
+            ? mediaList.filter(x => x.type === 'image').length > 1
+            : mediaList.filter(x => x.type === 'scatter').length > 1;
+          const label = multi ? `${baseLabel} ${isImg ? photoCount : vizCount}` : baseLabel;
+          return `
+            <button class="proj-media-tab"
+                    type="button"
+                    role="tab"
+                    data-media-idx="${mIdx}"
+                    aria-selected="${mIdx === 0 ? 'true' : 'false'}"
+                    tabindex="${mIdx === 0 ? '0' : '-1'}">
+              ${label}
+            </button>`;
+        }).join('')}
+      </div>` : '';
+
+    const panesHTML = mediaList.map((m, mIdx) => {
+      if (m.type === 'scatter') {
+        return `
+          <div class="proj-media-pane proj-scatter-pane${mIdx === 0 ? ' is-active' : ''}"
+               data-media-idx="${mIdx}"
+               role="tabpanel">
+            <canvas class="proj-scatter-canvas" aria-label="Ilustrasi visualisasi klaster PCA"></canvas>
+            <p class="canvas-note" data-i18n="proj.canvasNote">${t('proj.canvasNote')}</p>
+          </div>`;
+      }
+      const hasDrive = m.driveId && m.driveId.trim() !== '';
+      const altText  = m.alt ? (m.alt[currentLang] || m.alt.id || title) : title;
+      const capText  = m.caption ? (m.caption[currentLang] || m.caption.id || '') : '';
+      return `
+        <div class="proj-media-pane${mIdx === 0 ? ' is-active' : ''}"
+             data-media-idx="${mIdx}"
+             data-drive-id="${m.driveId || ''}"
+             role="tabpanel">
+          ${hasDrive ? `
+            <img class="proj-media-img"
+                 data-src="https://drive.google.com/thumbnail?id=${m.driveId}&sz=w1200"
+                 alt="${altText}"
+                 width="1200"
+                 height="675"
+                 loading="lazy"
+                 referrerpolicy="no-referrer"
+                 tabindex="0"
+                 role="button"
+                 aria-label="${t('proj.zoomAria')}: ${altText}" />
+            <div class="proj-media-placeholder" style="display:none;" aria-hidden="true">
+              ${iconSvg}
+              <span>${short}</span>
+            </div>
+          ` : `
+            <div class="proj-media-placeholder">
+              ${iconSvg}
+              <span>${short}</span>
+            </div>
+          `}
+        </div>`;
+    }).join('');
+
+    const firstCap = mediaList[0] && mediaList[0].caption
+      ? (mediaList[0].caption[currentLang] || mediaList[0].caption.id || '')
+      : '';
+    const mediaHTML = mediaList.length ? `
+      <div class="proj-media-section proj-stagger">
+        ${tabsHTML}
+        <div class="proj-media-stage">
+          ${panesHTML}
+        </div>
+        <p class="proj-media-caption"${firstCap ? '' : ' hidden'}>${firstCap}</p>
+      </div>` : '';
+
+    return `
+      <article class="proj-panel${idx === 0 ? ' is-active' : ''}"
+               role="tabpanel"
+               id="proj-panel-${proj.id}"
+               aria-labelledby="proj-tab-${proj.id}"
+               data-proj-idx="${idx}">
+        <div class="project-meta proj-stagger">
+          ${badge ? `<span class="project-badge">${badge}</span>` : ''}
+          ${tagsHTML ? `<div class="proj-tags">${tagsHTML}</div>` : ''}
+        </div>
+        <h3 class="project-title proj-stagger">${title}</h3>
+        ${mediaHTML}
+        <p class="project-desc proj-stagger">${desc}</p>
+        ${primaryHTML}
+        ${secondaryHTML}
+        ${linksHTML}
+      </article>`;
+  }).join('');
+
+  showcase.innerHTML = `
+    <div class="proj-radial-col">
+      <div class="proj-radial-stage" id="projRadialStage">
+        <div class="proj-radial-glow" aria-hidden="true"></div>
+        <div class="proj-radial-ring" aria-hidden="true"></div>
+        <div class="proj-nodes" id="projNodesList" role="tablist" aria-label="${t('proj.radialAria')}">
+          ${nodesHTML}
+        </div>
+        <button class="proj-hub"
+                type="button"
+                id="projHubBtn"
+                aria-expanded="false"
+                aria-controls="projNodesList"
+                aria-label="${t('proj.hub.openAria')}">
+          <span class="proj-hub-icon" aria-hidden="true">${PROJECT_ICONS.layers}</span>
+          <span class="proj-hub-label">${t('proj.hub.closed')}</span>
+        </button>
+      </div>
+    </div>
+    <div class="proj-panels" id="projPanelsDeck">
+      ${panelsHTML}
+    </div>`;
+
+  const stage      = document.getElementById('projRadialStage');
+  const hubBtn     = document.getElementById('projHubBtn');
+  const hubIcon    = hubBtn ? hubBtn.querySelector('.proj-hub-icon') : null;
+  const hubLabel   = hubBtn ? hubBtn.querySelector('.proj-hub-label') : null;
+  const nodesList  = document.getElementById('projNodesList');
+  const panelsDeck = document.getElementById('projPanelsDeck');
+  const nodeEls    = Array.from(showcase.querySelectorAll('.proj-node'));
+  const panelEls   = Array.from(showcase.querySelectorAll('.proj-panel'));
+
+  if (nodeSizeScale && stage) {
+    stage.style.setProperty('--node-size', `${nodeSizeScale}px`);
+  }
+
+  /* ── Helper: load lazy image(s) for active project ── */
+  function loadProjectImages(idx) {
+    const panel = panelEls[idx];
+    if (!panel) return;
+    panel.querySelectorAll('.proj-media-img[data-src]').forEach(img => {
+      const src = img.getAttribute('data-src');
+      if (!src || loadedImages.has(src) && img.getAttribute('src') === src) return;
+      img.setAttribute('src', src);
+      loadedImages.add(src);
+      img.addEventListener('load', () => {
+        img.classList.add('is-loaded');
+      }, { once: true });
+      img.addEventListener('error', () => {
+        img.style.display = 'none';
+        const ph = img.parentElement && img.parentElement.querySelector('.proj-media-placeholder');
+        if (ph) ph.style.display = 'flex';
+      }, { once: true });
+    });
+  }
+
+  /* ── Helper: run active scatter canvas in panel ── */
+  function triggerActiveScatter(panel) {
+    if (!panel) return;
+    const activeScatter = panel.querySelector('.proj-media-pane.is-active .proj-scatter-canvas');
+    if (activeScatter) {
+      runScatterCanvas(activeScatter, () => inViewport && panel.classList.contains('is-active'));
+    }
+  }
+
+  /* ── Helper: update hub state ── */
+  function setRadialOpen(open) {
+    isOpen = open;
+    if (!stage || !hubBtn) return;
+    stage.classList.toggle('is-open', isOpen);
+    hubBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    hubBtn.setAttribute('aria-label', isOpen ? t('proj.hub.closeAria') : t('proj.hub.openAria'));
+    if (hubIcon) hubIcon.innerHTML = isOpen ? PROJECT_CLOSE_ICON : PROJECT_ICONS.layers;
+    if (hubLabel) hubLabel.textContent = isOpen ? `${activeIdx + 1} / ${total}` : t('proj.hub.closed');
+  }
+
+  /* ── Switch active project ── */
+  function selectProject(nextIdx, { focusTab = false, showTouchTip = false } = {}) {
+    if (nextIdx < 0 || nextIdx >= total) return;
+
+    const prevIdx = activeIdx;
+    activeIdx = nextIdx;
+
+    /* Shortest-path ring rotation so active node lands at 12 o'clock (top) */
+    const targetRot = -(nextIdx * angleStep);
+    let delta = ((targetRot - currentRot + 540) % 360) - 180;
+    currentRot += delta;
+    if (stage) stage.style.setProperty('--ring-rot', `${currentRot}deg`);
+
+    /* Update nodes */
+    nodeEls.forEach((node, i) => {
+      const active = i === nextIdx;
+      node.classList.toggle('is-active', active);
+      const btn = node.querySelector('.proj-node-btn');
+      if (btn) {
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active && focusTab) btn.focus();
+      }
+      if (active && showTouchTip) {
+        node.classList.add('show-tooltip');
+        clearTimeout(node._tipTimer);
+        node._tipTimer = setTimeout(() => node.classList.remove('show-tooltip'), 1800);
+      }
+    });
+
+    if (hubLabel && isOpen) {
+      hubLabel.textContent = `${nextIdx + 1} / ${total}`;
+    }
+
+    if (prevIdx !== nextIdx) {
+      const oldPanel = panelEls[prevIdx];
+      const newPanel = panelEls[nextIdx];
+      if (oldPanel) {
+        oldPanel.classList.remove('is-active');
+      }
+      if (newPanel) {
+        newPanel.classList.add('is-active');
+        loadProjectImages(nextIdx);
+        animatePanelCounters(newPanel);
+        triggerActiveScatter(newPanel);
+      }
+    }
+  }
+
+  /* ── Hub click ── */
+  if (hubBtn) {
+    hubBtn.addEventListener('click', () => setRadialOpen(!isOpen));
+  }
+
+  /* ── Node interactions & keyboard nav ── */
+  nodeEls.forEach((node, idx) => {
+    const btn = node.querySelector('.proj-node-btn');
+    if (!btn) return;
+    let lastPtr = 'mouse';
+    btn.addEventListener('pointerdown', e => { lastPtr = e.pointerType; });
+    btn.addEventListener('click', () => {
+      selectProject(idx, { showTouchTip: lastPtr !== 'mouse' });
+    });
+  });
+
+  if (nodesList) {
+    nodesList.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setRadialOpen(false);
+        if (hubBtn) hubBtn.focus();
+        return;
+      }
+      let next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (activeIdx + 1) % total;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (activeIdx - 1 + total) % total;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = total - 1;
+
+      if (next !== null) {
+        e.preventDefault();
+        selectProject(next, { focusTab: true });
+      }
+    });
+  }
+
+  /* ── Media Tabs & Lightbox inside each panel ── */
+  panelEls.forEach((panel, pIdx) => {
+    const tabList = panel.querySelector('.proj-media-tabs');
+    const tabs    = Array.from(panel.querySelectorAll('.proj-media-tab'));
+    const panes   = Array.from(panel.querySelectorAll('.proj-media-pane'));
+
+    function switchMediaTab(mIdx, { focus = false } = {}) {
+      tabs.forEach((tb, i) => {
+        const sel = i === mIdx;
+        tb.setAttribute('aria-selected', sel ? 'true' : 'false');
+        tb.setAttribute('tabindex', sel ? '0' : '-1');
+        if (sel && focus) tb.focus();
+      });
+      panes.forEach((pn, i) => pn.classList.toggle('is-active', i === mIdx));
+      const capEl = panel.querySelector('.proj-media-caption');
+      const mItem = (PROJECTS[pIdx].media || [])[mIdx];
+      if (capEl) {
+        const capText = mItem && mItem.caption ? (mItem.caption[currentLang] || mItem.caption.id || '') : '';
+        capEl.textContent = capText;
+        capEl.hidden = !capText;
+      }
+      const activePane = panes[mIdx];
+      if (activePane) {
+        const sc = activePane.querySelector('.proj-scatter-canvas');
+        if (sc) runScatterCanvas(sc, () => inViewport && panel.classList.contains('is-active'));
+      }
+    }
+
+    tabs.forEach((tb, mIdx) => {
+      tb.addEventListener('click', () => switchMediaTab(mIdx));
+    });
+
+    if (tabList) {
+      tabList.addEventListener('keydown', e => {
+        const curr = tabs.findIndex(tb => tb.getAttribute('aria-selected') === 'true');
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          switchMediaTab((curr + 1) % tabs.length, { focus: true });
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          switchMediaTab((curr - 1 + tabs.length) % tabs.length, { focus: true });
+        }
+      });
+    }
+
+    /* Lightbox trigger — only for image panes that have a driveId */
+    panel.querySelectorAll('.proj-media-pane[data-drive-id]').forEach(pane => {
+      const driveId = (pane.dataset.driveId || '').trim();
+      if (!driveId) return;                      // empty driveId → no lightbox
+      const img = pane.querySelector('.proj-media-img');
+      if (!img) return;
+      img.classList.add('has-lightbox');         // cursor: zoom-in via CSS
+      const proj = PROJECTS[pIdx];               // captured from forEach closure
+      let _lastFocus = null;
+      const openImg = () => {
+        if (img.style.display === 'none') return;
+        _lastFocus = document.activeElement;
+        openMediaLightbox({
+          titleHtml: proj.title[currentLang] || proj.title.id || '',
+          driveId,
+          altText: img.alt,
+          onClose: () => { if (_lastFocus) _lastFocus.focus(); },
+        });
+      };
+      img.addEventListener('click', openImg);
+      img.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openImg(); }
+      });
+    });
+  });
+
+  /* ── Viewport Observer: auto-open radial once & pause scatter when offscreen ── */
+  const projObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      inViewport = entry.isIntersecting;
+      if (inViewport) {
+        if (!autoOpened) {
+          autoOpened = true;
+          if (!singleNoRadial) setRadialOpen(true);
+          loadProjectImages(activeIdx);
+          animatePanelCounters(panelEls[activeIdx]);
+        }
+        const activePanel = panelEls[activeIdx];
+        if (activePanel) {
+          const sc = activePanel.querySelector('.proj-media-pane.is-active .proj-scatter-canvas');
+          if (sc && sc._resume) sc._resume();
+          else if (sc) triggerActiveScatter(activePanel);
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+  projObs.observe(section);
+
+  /* Load first project image immediately if already near viewport, or prepare panel */
+  loadProjectImages(0);
+
+  /* ── i18n Refresh Hook ── */
+  window._refreshProjectsLang = () => {
+    if (nodesList) nodesList.setAttribute('aria-label', t('proj.radialAria'));
+    if (hubBtn) {
+      hubBtn.setAttribute('aria-label', isOpen ? t('proj.hub.closeAria') : t('proj.hub.openAria'));
+    }
+    if (hubLabel) {
+      hubLabel.textContent = isOpen ? `${activeIdx + 1} / ${total}` : t('proj.hub.closed');
+    }
+
+    nodeEls.forEach((node, idx) => {
+      const proj  = PROJECTS[idx];
+      if (!proj) return;
+      const title = proj.title[currentLang] || proj.title.id || '';
+      const tip   = proj.shortTitle
+        ? (proj.shortTitle[currentLang] || proj.shortTitle.id || '')
+        : truncate(title, 28);
+      const btn = node.querySelector('.proj-node-btn');
+      const tipEl = node.querySelector('.proj-node-tooltip');
+      if (btn) btn.setAttribute('aria-label', tip);
+      if (tipEl) tipEl.textContent = tip;
+    });
+
+    panelEls.forEach((panel, idx) => {
+      const proj = PROJECTS[idx];
+      if (!proj) return;
+      const title = proj.title[currentLang] || proj.title.id || '';
+      const short = proj.shortTitle ? (proj.shortTitle[currentLang] || proj.shortTitle.id || '') : truncate(title, 28);
+
+      const badgeEl = panel.querySelector('.project-badge');
+      const titleEl = panel.querySelector('.project-title');
+      const descEl  = panel.querySelector('.project-desc');
+      if (badgeEl && proj.badge) badgeEl.textContent = proj.badge[currentLang] || proj.badge.id || '';
+      if (titleEl) titleEl.textContent = title;
+      if (descEl && proj.description) descEl.textContent = proj.description[currentLang] || proj.description.id || '';
+
+      const primaryStats   = (proj.stats || []).filter(s => s.group !== 'secondary');
+      const secondaryStats = (proj.stats || []).filter(s => s.group === 'secondary');
+      panel.querySelectorAll('.proj-stat-label').forEach((el, si) => {
+        if (primaryStats[si]) el.textContent = primaryStats[si].label[currentLang] || primaryStats[si].label.id || '';
+      });
+      panel.querySelectorAll('.cluster-name').forEach((el, si) => {
+        if (secondaryStats[si]) el.textContent = secondaryStats[si].label[currentLang] || secondaryStats[si].label.id || '';
+      });
+
+      const validLinks = (proj.links || []).filter(l => l.url && l.url.trim() !== '');
+      panel.querySelectorAll('.project-links a span').forEach((el, li) => {
+        if (validLinks[li]) el.textContent = validLinks[li].label[currentLang] || validLinks[li].label.id || '';
+      });
+
+      const mediaList = Array.isArray(proj.media) ? proj.media : [];
+      const tabList   = panel.querySelector('.proj-media-tabs');
+      if (tabList) tabList.setAttribute('aria-label', t('proj.media.tabAria'));
+      let pC = 0, vC = 0;
+      panel.querySelectorAll('.proj-media-tab').forEach((tb, mi) => {
+        const m = mediaList[mi];
+        if (!m) return;
+        const isImg = m.type === 'image';
+        if (isImg) pC++; else vC++;
+        const base = isImg ? t('proj.media.photo') : t('proj.media.viz');
+        const multi = isImg
+          ? mediaList.filter(x => x.type === 'image').length > 1
+          : mediaList.filter(x => x.type === 'scatter').length > 1;
+        tb.textContent = multi ? `${base} ${isImg ? pC : vC}` : base;
+      });
+
+      panel.querySelectorAll('.proj-media-pane').forEach((pane, mi) => {
+        const m = mediaList[mi];
+        if (!m) return;
+        if (m.type === 'scatter') {
+          const note = pane.querySelector('.canvas-note');
+          if (note) note.textContent = t('proj.canvasNote');
+        } else {
+          const alt = m.alt ? (m.alt[currentLang] || m.alt.id || title) : title;
+          const img = pane.querySelector('.proj-media-img');
+          const phSpan = pane.querySelector('.proj-media-placeholder span');
+          if (img) {
+            img.alt = alt;
+            img.setAttribute('aria-label', `${t('proj.zoomAria')}: ${alt}`);
+          }
+          if (phSpan) phSpan.textContent = short;
+        }
+      });
+
+      const activeMIdx = Array.from(panel.querySelectorAll('.proj-media-tab'))
+        .findIndex(tb => tb.getAttribute('aria-selected') === 'true');
+      const mIdx = activeMIdx >= 0 ? activeMIdx : 0;
+      const activeMedia = mediaList[mIdx];
+      const capEl = panel.querySelector('.proj-media-caption');
+      if (capEl) {
+        const cap = activeMedia && activeMedia.caption
+          ? (activeMedia.caption[currentLang] || activeMedia.caption.id || '')
+          : '';
+        capEl.textContent = cap;
+        capEl.hidden = !cap;
+      }
+    });
+  };
 }
 
 /* ============================================================
@@ -1393,7 +2097,9 @@ function initKontakIcons() {
 /* ============================================================
    CERT LIGHTBOX
    ============================================================ */
-function openCertLightbox(cert) {
+let _lightboxOnClose = null; // focus-return callback set by openMediaLightbox
+
+function openMediaLightbox({ titleHtml, driveId, altText, onClose }) {
   const lb      = document.getElementById('certLightbox');
   const img     = document.getElementById('certLightboxImg');
   const empty   = document.getElementById('certLightboxEmpty');
@@ -1401,19 +2107,21 @@ function openCertLightbox(cert) {
   const title   = document.getElementById('lightboxTitle');
   if (!lb) return;
 
+  _lightboxOnClose = onClose || null;
+
   const t = key => (i18n[currentLang] && i18n[currentLang][key]) ? i18n[currentLang][key] : (i18n.id[key] || '');
-  const hasDrive = cert.driveId && cert.driveId.trim() !== '';
+  const hasDrive = driveId && driveId.trim() !== '';
 
   /* Judul */
-  title.innerHTML = t('cert.'+cert.id+'.title');
+  title.innerHTML = titleHtml || '';
 
   /* Gambar / placeholder */
   if (hasDrive) {
-    img.src = `https://drive.google.com/thumbnail?id=${cert.driveId}&sz=w2000`;
-    img.alt = title.textContent;
+    img.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w2000`;
+    img.alt = altText || title.textContent;
     img.style.display = '';
     empty.hidden = true;
-    drive.href = `https://drive.google.com/file/d/${cert.driveId}/view`;
+    drive.href = `https://drive.google.com/file/d/${driveId}/view`;
     drive.hidden = false;
   } else {
     img.src = '';
@@ -1436,11 +2144,21 @@ function openCertLightbox(cert) {
   if (closeBtn) closeBtn.focus();
 }
 
+function openCertLightbox(cert) {
+  const t = key => (i18n[currentLang] && i18n[currentLang][key]) ? i18n[currentLang][key] : (i18n.id[key] || '');
+  const titleHtml = t('cert.' + cert.id + '.title');
+  openMediaLightbox({ titleHtml, driveId: cert.driveId, altText: '' });
+}
+
 function closeCertLightbox() {
   const lb = document.getElementById('certLightbox');
   if (!lb) return;
   lb.setAttribute('hidden', '');
   document.body.style.overflow = '';
+  if (typeof _lightboxOnClose === 'function') {
+    _lightboxOnClose();
+    _lightboxOnClose = null;
+  }
 }
 
 function initCertLightbox() {
@@ -1523,10 +2241,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof lucide !== 'undefined') lucide.createIcons();
 
   // 3. Features
-  startTyping();
-  initHeroCanvas();
-  initMouseGlow();
-  initClusterCanvas();
+  initHeroPerformance();
+  initProjects();
   initSkillsReveal();
   initCertCards();
   initCertLightbox();
